@@ -510,7 +510,7 @@ function startGame() {
   session.game = mode().create(session.settings[session.gameId], session.players, session.game);
   session.game._uid = RUN + ':' + Date.now().toString(36);
   // One more play of this game, for the home page's most played (js/plays.js).
-  import('./plays.js?v=2').then(m => m.markPlayed(session.gameId)).catch(() => {});
+  import('./plays.js?v=3').then(m => m.markPlayed(session.gameId)).catch(() => {});
   update();
 }
 

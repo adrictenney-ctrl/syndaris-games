@@ -125,7 +125,7 @@
     .fav.pop { animation: favPop .35s ease; }
     @keyframes favPop { 50% { transform: scale(1.4); } }
     @media (hover: none) { .fav { opacity: .8; } }
-    /* the ten most played games everywhere (js/plays.js) */
+    /* the three most played games everywhere (js/plays.js) */
     .top-badge { position: absolute; left: 12px; top: 12px; z-index: 2; font-family: var(--ui); font-size: 10px; font-weight: 800; letter-spacing: .12em; padding: 5px 9px; border-radius: 999px; color: #fff; background: linear-gradient(180deg, #ff6a3d, #d8304a); box-shadow: 0 4px 10px rgba(0, 0, 0, .3); }
     .new ~ .top-badge { top: 42px; }
 
@@ -719,15 +719,16 @@
       tiles[id] = box;
     });
 
-    // ---- Most played: the ten games with the most plays on every screen go first in every list.
+    // ---- Most played: the three games with the most plays on every screen go first in every list.
+    const TOP = 3;   // how many most played games go first
     let top = [];
     const isTop = id => top.includes(id);
     function setTop(list) {
-      top = list.filter(id => GAMES[id] && allowed(id)).slice(0, 10);
+      top = list.filter(id => GAMES[id] && allowed(id)).slice(0, TOP);
       for (const [id, t] of Object.entries(tiles)) {
         t.querySelector('.top-badge')?.remove();
         const k = top.indexOf(id);
-        if (k >= 0) t.querySelector('.art').insertAdjacentHTML('beforeend', `<span class="top-badge" title="One of the 10 most played games">#${k + 1} MOST PLAYED</span>`);
+        if (k >= 0) t.querySelector('.art').insertAdjacentHTML('beforeend', `<span class="top-badge" title="One of the 3 most played games">#${k + 1} MOST PLAYED</span>`);
       }
     }
 
@@ -758,8 +759,8 @@
       document.getElementById('libCount').textContent = `${show.length} ${show.length === 1 ? 'game' : 'games'}${who !== 'any' ? ` · ${PLAYERS.find(p => p[0] === who)[1]} players` : ''}`;
     }
     draw();
-    // The last top ten this screen saw at once, then the fresh one.
-    import('./js/plays.js?v=2').then(m => {
+    // The last top three this screen saw at once, then the fresh one.
+    import('./js/plays.js?v=3').then(m => {
       setTop(m.cachedTop()); draw();
       return m.topPlayed().then(t => { if (t.join() !== top.join()) { setTop(t); draw(); } });
     }).catch(() => {});
