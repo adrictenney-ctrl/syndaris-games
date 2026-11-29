@@ -2,7 +2,7 @@
 // Firestore (plays/{gameId}, field n). The home page puts the ten games with the most marks first
 // in every list. Nobody needs to be signed in. The rules only let a mark go up by one at a time.
 // Nothing here ever holds up a game or the home page: errors are ignored.
-import { db } from './firebase.js?v=5';
+import { db } from './firebase.js?v=6';
 import { doc, setDoc, increment, collection, query, orderBy, limit, getDocs } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 export const TOP_N = 10;

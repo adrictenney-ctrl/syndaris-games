@@ -1,6 +1,6 @@
 // Texas Hold'em on a player's phone: hole cards, betting controls.
-import { GAMES } from './games.js?v=138';
-import { $, setHud, setStatus, renderHand, cardEl } from './phone-kit.js?v=138';
+import { GAMES } from './games.js?v=139';
+import { $, setHud, setStatus, renderHand, cardEl } from './phone-kit.js?v=139';
 
 const LAYOUT = GAMES.holdem.layout;
 let ctx = null;

@@ -1,4 +1,4 @@
 // See table-talk.js.
-import { fakepitchT } from './table-talk.js?v=138';
+import { fakepitchT } from './table-talk.js?v=139';
 
 export default fakepitchT;

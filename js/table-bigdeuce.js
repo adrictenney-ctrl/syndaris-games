@@ -1,4 +1,4 @@
 // See table-cardgames.js.
-import { bigdeuceT } from './table-cardgames.js?v=138';
+import { bigdeuceT } from './table-cardgames.js?v=139';
 
 export default bigdeuceT;

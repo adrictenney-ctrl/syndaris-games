@@ -1,4 +1,4 @@
 // See table-cardgames.js.
-import { whistT } from './table-cardgames.js?v=138';
+import { whistT } from './table-cardgames.js?v=139';
 
 export default whistT;
