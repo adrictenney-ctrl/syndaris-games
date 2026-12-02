@@ -1,5 +1,5 @@
 // derbyday on the table — see table-casino.js.
-import * as C from './casino-games.js?v=139';
-import { casinoTable } from './table-casino.js?v=139';
+import * as C from './casino-games.js?v=140';
+import { casinoTable } from './table-casino.js?v=140';
 
 export default casinoTable(C.derbyday, { id: 'derbyday' });

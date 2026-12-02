@@ -63,17 +63,7 @@
 .ck-card.slot { background: none; box-shadow: none; border: calc(var(--cw0) * .012) dashed rgba(251, 241, 224, .3); }
 .ck-card.slot::after { display: none; }
 
-/* ---------- the table ---------- */
-body[data-game="chefskiss"] #felt {
-  background:
-    radial-gradient(ellipse 58% 52% at 50% 48%, rgba(255, 236, 214, .16), transparent 72%),
-    radial-gradient(ellipse 120% 100% at 50% 50%, transparent 50%, rgba(2, 10, 14, .65) 100%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cg fill='%23ff6f8e' fill-opacity='.09'%3E%3Cpath transform='translate(40 52) rotate(-18) scale(.75)' d='M2 17C10 6 20 2 26 7c3 2 4 3 6 3s3-1 6-3c6-5 16-1 24 10-7 11-17 17-30 17S9 28 2 17Z'/%3E%3Cpath transform='translate(196 168) rotate(14) scale(.9)' d='M2 17C10 6 20 2 26 7c3 2 4 3 6 3s3-1 6-3c6-5 16-1 24 10-7 11-17 17-30 17S9 28 2 17Z'/%3E%3Cpath transform='translate(70 236) rotate(-6) scale(.55)' d='M2 17C10 6 20 2 26 7c3 2 4 3 6 3s3-1 6-3c6-5 16-1 24 10-7 11-17 17-30 17S9 28 2 17Z'/%3E%3C/g%3E%3Cg fill-opacity='.16'%3E%3Ccircle cx='150' cy='40' r='3' fill='%23ffd66b'/%3E%3Ccircle cx='260' cy='90' r='2.5' fill='%23fbf1e0'/%3E%3Ccircle cx='120' cy='140' r='2' fill='%23ff8aa3'/%3E%3Ccircle cx='30' cy='170' r='2.5' fill='%23ffd66b'/%3E%3Ccircle cx='250' cy='270' r='3' fill='%23ff8aa3'/%3E%3Crect x='212' y='30' width='12' height='4' rx='2' transform='rotate(30 218 32)' fill='%23ffd66b'/%3E%3Crect x='90' y='96' width='12' height='4' rx='2' transform='rotate(-40 96 98)' fill='%23fbf1e0'/%3E%3Crect x='160' y='250' width='12' height='4' rx='2' transform='rotate(70 166 252)' fill='%23ffd66b'/%3E%3Crect x='280' y='200' width='10' height='4' rx='2' transform='rotate(-15 285 202)' fill='%23ff8aa3'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 30vmin 30vmin,
-    repeating-linear-gradient(115deg, rgba(255, 255, 255, .012) 0 2px, transparent 2px 5px),
-    linear-gradient(180deg, #164651, #0c2a33);
-}
-body[data-game="chefskiss"] #print, body[data-game="chefskiss"] .fan { display: none; }
-
+/* ---------- the table: a 1950s diner (the theme itself is at the end of this file) ---------- */
 #chefskiss {
   position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); z-index: 2;
   display: flex; flex-direction: column; align-items: center; gap: calc(var(--v) * 1.4);
@@ -309,3 +299,164 @@ body[data-game="chefskiss"] #panel { padding-bottom: 12px; }
 .ck-own-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .ck-own-list li { display: flex; gap: 10px; align-items: baseline; padding: 8px 10px; border-radius: 10px; background: rgba(42, 35, 32, .06); overflow-wrap: anywhere; }
 .ck-own-deck { flex: none; font-size: .72em; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #c2410c; }
+
+/* ================================================================ the diner (table screen)
+   A cream boomerang-print tabletop with a chrome edge, black name cards, a plate at every seat
+   (js/ck-diner.js) and diner things in the corners. It's the game's own look, so it wins over the
+   table's Style and skins (the "html:not(#ck)" in front of each rule only makes it stronger). */
+html:not(#ck) body[data-game="chefskiss"] #felt {
+  --ck-table: #f6eedd; --ck-black: #17120f; --ck-black-2: #231b16; --ck-chrome: #c9ced4; --ck-dred: #c8202c; --ck-pink: #ffcfc6;
+  --display: 'DM Serif Display', Georgia, serif; --num: 'DM Serif Display', Georgia, serif; --serif: 'Cormorant Garamond', Georgia, serif; --ui: 'Manrope', system-ui, sans-serif;
+  --ink: #fbf1e0; --ivory: #fbf1e0; --gold-ink: #e9d6b4; --gold-faint: rgba(233, 214, 180, .3); --mute: rgba(251, 241, 224, .62);
+  background: radial-gradient(ellipse 70% 62% at 50% 48%, #fbf6ea, var(--ck-table) 70%, #ecdfc6) !important;
+}
+html:not(#ck) body[data-game="chefskiss"] #felt::before {
+  content: '' !important; display: block !important; position: absolute; inset: 0; pointer-events: none; opacity: 1 !important; mix-blend-mode: normal !important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='290' height='290'%3E%3Cg opacity='.7'%3E%3Cg fill='none' stroke-width='6' stroke-linecap='round'%3E%3Cpath d='M0 0Q9-13 24-14M0 0Q15 2 23 12' stroke='%238fcac1' transform='translate(22 30) rotate(125)'/%3E%3Cpath d='M0 0Q9-13 24-14M0 0Q15 2 23 12' stroke='%23f0a08e' transform='translate(120 18) rotate(311)'/%3E%3Cpath d='M0 0Q9-13 24-14M0 0Q15 2 23 12' stroke='%23eac36a' transform='translate(205 60) rotate(99)'/%3E%3Cpath d='M0 0Q9-13 24-14M0 0Q15 2 23 12' stroke='%23bdb8b0' transform='translate(70 110) rotate(31)'/%3E%3Cpath d='M0 0Q9-13 24-14M0 0Q15 2 23 12' stroke='%238fcac1' transform='translate(170 135) rotate(154)'/%3E%3Cpath d='M0 0Q9-13 24-14M0 0Q15 2 23 12' stroke='%23f0a08e' transform='translate(250 170) rotate(223)'/%3E%3Cpath d='M0 0Q9-13 24-14M0 0Q15 2 23 12' stroke='%23eac36a' transform='translate(30 200) rotate(291)'/%3E%3Cpath d='M0 0Q9-13 24-14M0 0Q15 2 23 12' stroke='%23bdb8b0' transform='translate(120 230) rotate(266)'/%3E%3Cpath d='M0 0Q9-13 24-14M0 0Q15 2 23 12' stroke='%238fcac1' transform='translate(210 250) rotate(162)'/%3E%3Cpath d='M0 0Q9-13 24-14M0 0Q15 2 23 12' stroke='%23f0a08e' transform='translate(100 170) rotate(178)'/%3E%3Cpath d='M0 0Q9-13 24-14M0 0Q15 2 23 12' stroke='%23eac36a' transform='translate(262 22) rotate(61)'/%3E%3C/g%3E%3Cg fill='%23d9a28c'%3E%3Cpath d='M0-7L1.6-1.6 7 0 1.6 1.6 0 7-1.6 1.6-7 0-1.6-1.6Z' transform='translate(80 40) scale(0.9)'/%3E%3Cpath d='M0-7L1.6-1.6 7 0 1.6 1.6 0 7-1.6 1.6-7 0-1.6-1.6Z' transform='translate(165 85) scale(0.7)'/%3E%3Cpath d='M0-7L1.6-1.6 7 0 1.6 1.6 0 7-1.6 1.6-7 0-1.6-1.6Z' transform='translate(30 140) scale(0.9)'/%3E%3Cpath d='M0-7L1.6-1.6 7 0 1.6 1.6 0 7-1.6 1.6-7 0-1.6-1.6Z' transform='translate(235 115) scale(0.7)'/%3E%3Cpath d='M0-7L1.6-1.6 7 0 1.6 1.6 0 7-1.6 1.6-7 0-1.6-1.6Z' transform='translate(150 195) scale(0.7)'/%3E%3Cpath d='M0-7L1.6-1.6 7 0 1.6 1.6 0 7-1.6 1.6-7 0-1.6-1.6Z' transform='translate(60 265) scale(1)'/%3E%3Cpath d='M0-7L1.6-1.6 7 0 1.6 1.6 0 7-1.6 1.6-7 0-1.6-1.6Z' transform='translate(275 240) scale(1)'/%3E%3Cpath d='M0-7L1.6-1.6 7 0 1.6 1.6 0 7-1.6 1.6-7 0-1.6-1.6Z' transform='translate(200 15) scale(1)'/%3E%3C/g%3E%3Ccircle cx='50' cy='70' r='2' fill='%23f0a08e'/%3E%3Ccircle cx='140' cy='60' r='2' fill='%23bdb8b0'/%3E%3Ccircle cx='230' cy='215' r='2' fill='%23eac36a'/%3E%3Ccircle cx='15' cy='95' r='2' fill='%23f0a08e'/%3E%3Ccircle cx='190' cy='180' r='2' fill='%23f0a08e'/%3E%3Ccircle cx='95' cy='210' r='2' fill='%238fcac1'/%3E%3Ccircle cx='270' cy='75' r='2' fill='%23eac36a'/%3E%3Ccircle cx='130' cy='270' r='2' fill='%23bdb8b0'/%3E%3Ccircle cx='45' cy='240' r='2' fill='%23eac36a'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 30vmin 30vmin !important; background-blend-mode: normal !important;
+}
+html:not(#ck) body[data-game="chefskiss"] #felt::after { opacity: .35; }
+html:not(#ck) body[data-game="chefskiss"] :is(#scene, #print, #watermark, #lamp) { display: none !important; }
+html:not(#ck) body[data-game="chefskiss"] #decor { display: block; z-index: 1; }
+
+/* the edge: a chrome band with a red line inside it */
+html:not(#ck) body[data-game="chefskiss"] #rail::before { display: block !important; background: linear-gradient(180deg, #f7f8f9 0%, #c3c8ce 22%, #eef0f2 48%, #9ea4ab 74%, #e3e6e9 100%) !important; }
+html:not(#ck) body[data-game="chefskiss"] #rail::after { border: .3vmin solid #6f757c !important; box-shadow: inset 0 0 0 .14vmin rgba(255, 255, 255, .6) !important; }
+html:not(#ck) body[data-game="chefskiss"] #rail .stitch { display: none !important; }
+html:not(#ck) body[data-game="chefskiss"] #rail .brass { border: .55vmin solid var(--ck-dred, #c8202c) !important; border-radius: .6vmin !important; box-shadow: 0 0 0 .18vmin #8c949c, inset 0 0 0 .18vmin rgba(255, 255, 255, .5), inset 0 .8vmin 2.4vmin rgba(60, 30, 10, .18) !important; }
+
+/* the seats: black name cards with a thin chrome line, names in serif */
+html:not(#ck) body[data-game="chefskiss"] .plate {
+  background: linear-gradient(180deg, #221a15, var(--ck-black)) !important; border: .2vmin solid #3a312b !important; border-radius: 1.2vmin !important;
+  outline: .14vmin solid rgba(233, 214, 180, .22) !important; outline-offset: -.8vmin !important;
+  box-shadow: 0 .5vmin 0 -.1vmin #0a0806, 0 1.4vmin 2.6vmin rgba(60, 30, 10, .35) !important; backdrop-filter: none !important;
+  padding: 1.2vmin 2.4vmin 1.3vmin !important;
+}
+html:not(#ck) body[data-game="chefskiss"] .who .name { font-family: 'DM Serif Display', Georgia, serif !important; font-weight: 400 !important; font-style: normal !important; color: #fbf1e0 !important; letter-spacing: .01em !important; text-shadow: none !important; }
+html:not(#ck) body[data-game="chefskiss"] .seat.empty .who .name { font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic !important; font-weight: 600 !important; color: rgba(251, 241, 224, .72) !important; }
+html:not(#ck) body[data-game="chefskiss"] .seat.empty .plate { background: linear-gradient(180deg, rgba(34, 26, 21, .9), rgba(23, 18, 15, .9)) !important; }
+html:not(#ck) body[data-game="chefskiss"] .who .dot { width: 2.6vmin !important; height: 2.6vmin !important; border: 0 !important; background: radial-gradient(circle, var(--seat-color) 0 40%, transparent 41%), repeating-conic-gradient(#fff 0 22.5deg, var(--seat-color) 0 45deg) !important; box-shadow: 0 0 0 .18vmin var(--seat-color), 0 .2vmin .4vmin rgba(0, 0, 0, .5) !important; }
+html:not(#ck) body[data-game="chefskiss"] .seat.empty .who .dot { background: transparent !important; border: .2vmin dashed rgba(251, 241, 224, .45) !important; box-shadow: none !important; }
+html:not(#ck) body[data-game="chefskiss"] .meta { color: #fbf1e0 !important; font-family: var(--ui); }
+html:not(#ck) body[data-game="chefskiss"] .meta b { font-family: 'DM Serif Display', Georgia, serif !important; color: #fbf1e0 !important; }
+html:not(#ck) body[data-game="chefskiss"] .badge { font-family: var(--ui) !important; font-weight: 800 !important; letter-spacing: .14em !important; border-radius: .5vmin !important; background: transparent !important; color: rgba(251, 241, 224, .75) !important; border: .16vmin solid rgba(251, 241, 224, .4) !important; box-shadow: none !important; }
+html:not(#ck) body[data-game="chefskiss"] .badge.alone { color: var(--ck-pink) !important; border-color: rgba(255, 207, 198, .7) !important; }
+html:not(#ck) body[data-game="chefskiss"] .badge.got { color: #8fe0a0 !important; border-color: rgba(143, 224, 160, .7) !important; }
+html:not(#ck) body[data-game="chefskiss"] .seat.turn .plate { border-color: var(--ck-dred) !important; box-shadow: 0 0 0 .3vmin rgba(200, 32, 44, .45), 0 0 3.6vmin rgba(255, 90, 90, .45), 0 1.4vmin 2.6vmin rgba(60, 30, 10, .35) !important; }
+html:not(#ck) body[data-game="chefskiss"] .seat.turn .who .name { color: #fff !important; text-shadow: 0 0 1.6vmin rgba(255, 140, 140, .6) !important; }
+html:not(#ck) body[data-game="chefskiss"] .seat-actions button { font-family: var(--ui) !important; border-radius: .5vmin !important; background: transparent !important; color: #fbf1e0 !important; border: .16vmin solid rgba(251, 241, 224, .45) !important; letter-spacing: .14em !important; font-weight: 700 !important; }
+html:not(#ck) body[data-game="chefskiss"] .seat-actions button:hover { border-color: #fbf1e0 !important; background: rgba(251, 241, 224, .08) !important; }
+/* after the start the open seats step back (they can still take a bot or a late player) */
+html:not(#ck) body[data-game="chefskiss"].in-game .seat.empty { opacity: .5; }
+html:not(#ck) body[data-game="chefskiss"].in-game .seat.empty .ck-dish { display: none; }
+
+/* the plate in front of each seat (js/ck-diner.js) */
+.ck-dish { display: none; }
+html:not(#ck) body[data-game="chefskiss"] .ck-dish { display: block; position: relative; width: 11vmin; height: 11vmin; flex: none; }
+html:not(#ck) body[data-game="chefskiss"].many-seats .ck-dish { width: 9.6vmin; height: 9.6vmin; }
+html:not(#ck) body[data-game="chefskiss"] .ck-dish > svg { width: 100%; height: 100%; display: block; overflow: visible; }
+html:not(#ck) body[data-game="chefskiss"] .ck-dish .f { opacity: 0; transform: scale(.4) translateY(-12%); transform-box: fill-box; transform-origin: center; transition: opacity .35s, transform .45s cubic-bezier(.2, .9, .3, 1.4); }
+html:not(#ck) body[data-game="chefskiss"] .ck-dish .f.on { opacity: 1; transform: none; }
+html:not(#ck) body[data-game="chefskiss"] .ck-dish-card {
+  position: absolute; left: 50%; top: 50%; width: 38%; aspect-ratio: 5 / 7; margin: -26.6% 0 0 -19%; border-radius: .5vmin;
+  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .14) 0 .25vmin, transparent .25vmin .9vmin), radial-gradient(ellipse 120% 90% at 30% 15%, #f0946a, #e07848 55%, #c4592c);
+  box-shadow: 0 .4vmin .9vmin rgba(60, 30, 10, .4), inset 0 0 0 .14vmin rgba(255, 255, 255, .35);
+  display: grid; place-items: center; transform: translate(40%, -30%) rotate(24deg); opacity: 0; pointer-events: none;
+}
+html:not(#ck) body[data-game="chefskiss"] .ck-dish-card svg { width: 62%; fill: #f2546a; }
+html:not(#ck) body[data-game="chefskiss"] .ck-dish.played .ck-dish-card { opacity: 1; animation: ckDishCard .45s cubic-bezier(.2, .9, .3, 1.2) both; }
+@keyframes ckDishCard { from { opacity: 0; transform: translate(40%, -150%) rotate(-30deg) scale(1.4); } }
+@media (prefers-reduced-motion: reduce) { html:not(#ck) body[data-game="chefskiss"] .ck-dish .f, html:not(#ck) body[data-game="chefskiss"] .ck-dish.played .ck-dish-card { transition: none; animation: none; } }
+
+/* the things in the corners */
+html:not(#ck) body[data-game="chefskiss"] .ckd { position: absolute; filter: drop-shadow(0 .3vmin .4vmin rgba(60, 30, 10, .12)); }
+html:not(#ck) body[data-game="chefskiss"] .ckd svg { display: block; width: 100%; height: 100%; overflow: visible; }
+html:not(#ck) body[data-game="chefskiss"] .ckd-shake { right: 7.5vmin; top: 7.5vmin; width: min(15vmin, 11vw); aspect-ratio: 1; transform: rotate(-8deg); }
+html:not(#ck) body[data-game="chefskiss"] .ckd-relish { right: calc(7.5vmin + min(15vmin, 11vw) * .62); top: calc(9vmin + min(15vmin, 11vw)); width: min(8.6vmin, 6.4vw); aspect-ratio: 1; }
+html:not(#ck) body[data-game="chefskiss"] .ckd-ketchup { right: 7vmin; top: calc(10.5vmin + min(15vmin, 11vw)); width: min(8.6vmin, 6.4vw); aspect-ratio: 1; }
+html:not(#ck) body[data-game="chefskiss"] .ckd-rings { left: 7vmin; bottom: 15vmin; width: min(11vmin, 8vw); aspect-ratio: 1; transform: rotate(10deg); }
+html:not(#ck) body[data-game="chefskiss"] .ckd-pickle { left: calc(9vmin + min(11vmin, 8vw)); bottom: 7.5vmin; width: min(11vmin, 8vw); aspect-ratio: 100 / 60; transform: rotate(-24deg); }
+html:not(#ck) body[data-game="chefskiss"] .ckd-shakers { left: 7.5vmin; top: 8vmin; width: min(11vmin, 8vw); aspect-ratio: 100 / 60; transform: rotate(-12deg); }
+/* four or more down a side: the corners are too tight for the props */
+html:not(#ck) body[data-game="chefskiss"].crowded-sides .ckd { display: none; }
+
+/* the lobby */
+html:not(#ck) body[data-game="chefskiss"] .lobby-head .back { color: #6b5442 !important; }
+html:not(#ck) body[data-game="chefskiss"] .lobby-head .game-title {
+  display: inline-block !important; flex: 0 0 auto !important; padding: 1vmin 4vmin 1.2vmin !important; border-radius: 99px;
+  background: linear-gradient(180deg, #241c17, #120e0b); color: #ffd7ce !important; font-family: 'DM Serif Display', Georgia, serif !important; font-weight: 400 !important;
+  text-shadow: 0 0 1.6vmin rgba(255, 120, 120, .55) !important; letter-spacing: .01em !important;
+  box-shadow: 0 0 0 .35vmin #e9ecef, 0 0 0 .7vmin #9ea4ab, 0 0 0 .85vmin #5f656c, 0 1.6vmin 3vmin rgba(60, 30, 10, .35) !important;
+  margin: .9vmin 0 1.2vmin !important;
+}
+html:not(#ck) body[data-game="chefskiss"] .lobby-head .game-blurb { color: #8a2a2a !important; font-family: var(--ui) !important; font-weight: 800 !important; letter-spacing: .2em !important; text-transform: uppercase; font-size: 1.5vmin !important; }
+html:not(#ck) body[data-game="chefskiss"] .rules-btn { color: var(--ck-black, #17120f) !important; background: #fff !important; border: .2vmin solid rgba(23, 18, 15, .25) !important; font-family: var(--ui) !important; font-weight: 800 !important; box-shadow: 0 .3vmin .6vmin rgba(60, 30, 10, .15) !important; }
+html:not(#ck) body[data-game="chefskiss"] .lobby-info {
+  background: linear-gradient(180deg, #221a15, #15100d) !important; border: .2vmin solid #3a312b !important; border-radius: 2.2vmin !important; backdrop-filter: none !important;
+  box-shadow: 0 0 0 .3vmin #e2e5e8, 0 0 0 .6vmin #9aa0a7, 0 1.8vmin 4vmin rgba(60, 30, 10, .4) !important; color: #fbf1e0 !important;
+}
+html:not(#ck) body[data-game="chefskiss"] .lobby-info .settings label { color: rgba(251, 241, 224, .78) !important; font-family: var(--ui) !important; font-weight: 800 !important; letter-spacing: .12em; text-transform: uppercase; font-size: .78em !important; }
+html:not(#ck) body[data-game="chefskiss"] .lobby-info .settings select { background-color: #fbf6ea !important; color: #2b1810 !important; border: 0 !important; border-radius: .8vmin !important; font-family: var(--ui) !important; font-weight: 800 !important; text-transform: none; letter-spacing: 0; box-shadow: inset 0 -.25vmin 0 rgba(0, 0, 0, .12) !important; }
+html:not(#ck) body[data-game="chefskiss"] .lobby-info .tool, html:not(#ck) body[data-game="chefskiss"] .lobby-info .ck-ownbtn { color: #fbf1e0 !important; background: transparent !important; border: .16vmin solid rgba(251, 241, 224, .45) !important; border-radius: .7vmin !important; font-family: var(--ui) !important; }
+html:not(#ck) body[data-game="chefskiss"] .lobby-info .ck-si { color: rgba(251, 241, 224, .62) !important; }
+html:not(#ck) body[data-game="chefskiss"] #startBtn { font-family: var(--ui) !important; font-weight: 900 !important; letter-spacing: .24em !important; text-transform: uppercase; border-radius: 1vmin !important; border: 0 !important; color: #fff !important; background: linear-gradient(180deg, #e2343f, #b8161f) !important; box-shadow: 0 0 0 .3vmin #e2e5e8, 0 0 0 .55vmin #9aa0a7, 0 .8vmin 0 .55vmin #7d0e15, 0 1.4vmin 2.6vmin rgba(60, 30, 10, .4) !important; text-shadow: 0 .2vmin 0 rgba(0, 0, 0, .25) !important; }
+html:not(#ck) body[data-game="chefskiss"] #startBtn:disabled { background: #3a312b !important; color: rgba(251, 241, 224, .62) !important; box-shadow: 0 0 0 .3vmin #6f757c !important; letter-spacing: .16em !important; }
+html:not(#ck) body[data-game="chefskiss"] .tent { background: #fbf6ea !important; color: #2b1810 !important; border-radius: 1vmin !important; transform: rotate(-2deg); box-shadow: 0 .4vmin 0 #e3d6bd, 0 1.6vmin 3.4vmin rgba(60, 30, 10, .35) !important; }
+html:not(#ck) body[data-game="chefskiss"] #qr svg path, html:not(#ck) body[data-game="chefskiss"] #qr svg rect[fill="black"] { fill: #1d1712 !important; }
+html:not(#ck) body[data-game="chefskiss"] :is(.tent-cap, .tent-room, .tent-note) { color: #2b1810 !important; }
+html:not(#ck) body[data-game="chefskiss"] .tent-cap { font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: normal !important; font-weight: 600 !important; }
+html:not(#ck) body[data-game="chefskiss"] .tent-room b { font-family: 'DM Serif Display', Georgia, serif !important; color: #2b1810 !important; }
+html:not(#ck) body[data-game="chefskiss"] .tent-note { font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic !important; color: #6b5442 !important; }
+html:not(#ck) body[data-game="chefskiss"] .lobby-info .warn { color: #ffb4a8 !important; }
+
+/* the corner tools and the small QR card */
+html:not(#ck) body[data-game="chefskiss"] #toolbar .tool, html:not(#ck) body[data-game="chefskiss"] #netstatus { color: #fbf1e0 !important; border-color: transparent !important; background: rgba(23, 18, 15, .88) !important; font-family: var(--ui) !important; border-radius: .5vmin !important; }
+html:not(#ck) body[data-game="chefskiss"] .sizer { background: rgba(23, 18, 15, .88); border-radius: .5vmin; padding: .4vmin 1vmin; }
+html:not(#ck) body[data-game="chefskiss"] .sizer span { color: rgba(251, 241, 224, .8) !important; font-family: var(--ui) !important; }
+html:not(#ck) body[data-game="chefskiss"] #qrMini { background: #fbf6ea; border-radius: .8vmin; transform: rotate(-2deg); }
+
+/* the middle of the table during a round: black diner signs on the cream */
+html:not(#ck) body[data-game="chefskiss"] #chefskiss { color: #2b1810; }
+html:not(#ck) body[data-game="chefskiss"] .ck-bar { padding: 1vmin 1.4vmin 1vmin 2.4vmin; border-radius: 1.2vmin; background: linear-gradient(180deg, #221a15, #15100d); color: #fbf1e0; box-shadow: 0 0 0 .25vmin #e2e5e8, 0 0 0 .5vmin #9aa0a7, 0 1vmin 2.4vmin rgba(60, 30, 10, .3); }
+html:not(#ck) body[data-game="chefskiss"] .ck-round { font-family: 'DM Serif Display', Georgia, serif; color: #ffd7ce; }
+html:not(#ck) body[data-game="chefskiss"] .ck-goal, html:not(#ck) body[data-game="chefskiss"] .ck-gameclock { color: rgba(251, 241, 224, .8); font-family: var(--ui); }
+html:not(#ck) body[data-game="chefskiss"] .ck-bar .tool { color: #fbf1e0 !important; border-color: rgba(251, 241, 224, .4) !important; background: transparent !important; border-radius: .5vmin !important; }
+html:not(#ck) body[data-game="chefskiss"] .ck-status { padding: 1vmin 1.2vmin 1vmin 2.4vmin; border-radius: 1.2vmin; background: linear-gradient(180deg, #221a15, #15100d); color: #fbf1e0; box-shadow: 0 0 0 .25vmin #e2e5e8, 0 0 0 .5vmin #9aa0a7, 0 1vmin 2.4vmin rgba(60, 30, 10, .3); font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; }
+html:not(#ck) body[data-game="chefskiss"] .ck-status:has(.ck-msg:empty) { visibility: hidden; }
+html:not(#ck) body[data-game="chefskiss"] .ck-status b { font-family: 'DM Serif Display', Georgia, serif; color: #ffd7ce; }
+html:not(#ck) body[data-game="chefskiss"] .ck-clock { background: #fbf6ea !important; color: #2b1810 !important; font-family: 'DM Serif Display', Georgia, serif !important; }
+html:not(#ck) body[data-game="chefskiss"] .ck-clock.low { color: var(--ck-dred) !important; }
+html:not(#ck) body[data-game="chefskiss"] .ck-next { color: rgba(251, 241, 224, .8); }
+html:not(#ck) body[data-game="chefskiss"] .ck-next .tool { color: #fbf1e0 !important; border-color: rgba(251, 241, 224, .45) !important; background: transparent !important; }
+html:not(#ck) body[data-game="chefskiss"] .ck-card.slot { border-color: rgba(43, 24, 16, .32); background: rgba(255, 255, 255, .35); }
+html:not(#ck) body[data-game="chefskiss"] .ck-owner { color: #2b1810; font-family: var(--ui); font-weight: 800; }
+html:not(#ck) body[data-game="chefskiss"] .ck-owner i { box-shadow: 0 0 0 .15vmin #fff, 0 0 0 .3vmin rgba(43, 24, 16, .3); }
+html:not(#ck) body[data-game="chefskiss"] .ck-sub.lost { opacity: .55; filter: saturate(.5); }
+html:not(#ck) body[data-game="chefskiss"] .ck-sub.chosen .ck-card { box-shadow: 0 0 0 calc(var(--v) * .5) var(--ck-dred), 0 1.5vmin 3vmin rgba(60, 30, 10, .45); }
+html:not(#ck) body[data-game="chefskiss"] .ck-give { background: linear-gradient(180deg, #e2343f, #b8161f) !important; color: #fff !important; border: 0 !important; }
+
+/* the end of the game: the check, on a black diner sign */
+html:not(#ck) body[data-game="chefskiss"] #overlay {
+  color: #fbf1e0 !important; border-radius: 2.4vmin !important; transform: translate(-50%, -50%) !important; border: .2vmin solid #3a312b !important;
+  background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 120, 120, .16), transparent 70%), linear-gradient(180deg, #241c17, #120e0b) !important;
+  box-shadow: 0 0 0 .4vmin #e9ecef, 0 0 0 .8vmin #9ea4ab, 0 0 0 1vmin #5f656c, 0 3vmin 7vmin rgba(60, 30, 10, .45) !important;
+  animation: ckCheck .5s cubic-bezier(.2, 1.3, .4, 1) !important;
+}
+@keyframes ckCheck { from { transform: translate(-50%, -50%) scale(.88); opacity: 0; } }
+html:not(#ck) body[data-game="chefskiss"] #overlay h2 { font-family: 'DM Serif Display', Georgia, serif !important; color: #ffd7ce !important; text-shadow: 0 0 2.4vmin rgba(255, 120, 120, .55) !important; font-weight: 400 !important; }
+html:not(#ck) body[data-game="chefskiss"] #overlay p { font-family: 'Cormorant Garamond', Georgia, serif !important; font-weight: 600 !important; color: rgba(251, 241, 224, .85); }
+html:not(#ck) body[data-game="chefskiss"] #overlay .scores { border-top-color: rgba(251, 241, 224, .2) !important; font-family: var(--ui) !important; }
+html:not(#ck) body[data-game="chefskiss"] #overlay .scores li { background: rgba(251, 241, 224, .06) !important; border-radius: .8vmin !important; box-shadow: none !important; }
+html:not(#ck) body[data-game="chefskiss"] #overlay .scores li:first-child { background: rgba(200, 32, 44, .28) !important; box-shadow: inset 0 0 0 .2vmin rgba(255, 140, 140, .55) !important; }
+html:not(#ck) body[data-game="chefskiss"] #overlay .scores li::after { border-bottom-color: rgba(251, 241, 224, .25) !important; }
+html:not(#ck) body[data-game="chefskiss"] #overlay .scores li b { color: #ffd7ce !important; font-family: 'DM Serif Display', Georgia, serif !important; }
+html:not(#ck) body[data-game="chefskiss"] #overlay button.big { font-family: var(--ui) !important; font-weight: 900 !important; letter-spacing: .18em !important; text-transform: uppercase; border-radius: 1vmin !important; border: 0 !important; color: #fff !important; background: linear-gradient(180deg, #e2343f, #b8161f) !important; box-shadow: 0 .6vmin 0 #7d0e15, 0 1.2vmin 2.4vmin rgba(0, 0, 0, .35) !important; }
+html:not(#ck) body[data-game="chefskiss"] #overlay button.big.ghost { background: transparent !important; color: #fbf1e0 !important; box-shadow: inset 0 0 0 .2vmin rgba(251, 241, 224, .5) !important; }
+html:not(#ck) body[data-game="chefskiss"] .lobby-info .settings { background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; padding-inline: 0 !important; }
+
+/* the plates are set when the game starts (the lobby stays clear) */
+html:not(#ck) body[data-game="chefskiss"].in-lobby .ck-dish { display: none; }
+html:not(#ck) body[data-game="chefskiss"].in-game .ck-dish { animation: ckSetPlate .5s cubic-bezier(.2, .9, .3, 1.2) both; }
+html:not(#ck) body[data-game="chefskiss"].in-game .seat:nth-child(odd) .ck-dish { animation-delay: .08s; }
+@keyframes ckSetPlate { from { opacity: 0; transform: translateY(40%) scale(.7); } }
+@media (prefers-reduced-motion: reduce) { html:not(#ck) body[data-game="chefskiss"].in-game .ck-dish { animation: none; } }
+html:not(#ck) body[data-game="chefskiss"] .bubble { font-family: 'DM Serif Display', Georgia, serif !important; font-weight: 400 !important; color: #b8161f !important; background: #fbf6ea !important; border-radius: 99px !important; box-shadow: 0 .35vmin 0 #e3d6bd, 0 0 0 .2vmin rgba(200, 32, 44, .35), 0 1vmin 2.2vmin rgba(60, 30, 10, .3) !important; }

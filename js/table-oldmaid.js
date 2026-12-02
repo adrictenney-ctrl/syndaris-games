@@ -1,8 +1,8 @@
 // Old Maid on the table: everyone's hand as a face-down fan on their plate, the discarded pairs
 // heaped in the middle, and who's taking from whom.
-import * as O from './oldmaid.js?v=139';
-import { cardEl, snap } from './cards.js?v=139';
-import { centerMsg, clearMsg } from './table-hearts.js?v=139';
+import * as O from './oldmaid.js?v=140';
+import { cardEl, snap } from './cards.js?v=140';
+import { centerMsg, clearMsg } from './table-hearts.js?v=140';
 
 let root = null, key = '';
 

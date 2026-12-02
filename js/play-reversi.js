@@ -1,6 +1,6 @@
 // Reversi on a phone: the board — tap a glowing square on your turn.
-import { $, setHud, setStatus, renderHand } from './phone-kit.js?v=139';
-import { disc, boardHTML } from './table-reversi.js?v=139';
+import { $, setHud, setStatus, renderHand } from './phone-kit.js?v=140';
+import { disc, boardHTML } from './table-reversi.js?v=140';
 
 let ctx = null, wasMyTurn = false;
 export function reset() { document.getElementById('rvPhone')?.remove(); }

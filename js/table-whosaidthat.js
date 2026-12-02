@@ -1,4 +1,4 @@
 // See table-talk.js.
-import { whosaidthatT } from './table-talk.js?v=139';
+import { whosaidthatT } from './table-talk.js?v=140';
 
 export default whosaidthatT;

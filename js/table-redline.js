@@ -1,8 +1,8 @@
 // Redline on the table: the Redline Ring with a speed-limit sign at every corner line, the
 // cars with their gears, and — as each car moves — the cards it played.
-import * as R from './redline.js?v=139';
-import { circuitSVG } from './circuit.js?v=139';
-import { snap } from './cards.js?v=139';
+import * as R from './redline.js?v=140';
+import { circuitSVG } from './circuit.js?v=140';
+import { snap } from './cards.js?v=140';
 
 let root = null, key = '';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);

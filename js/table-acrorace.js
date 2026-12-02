@@ -1,4 +1,4 @@
 // See table-words.js.
-import { acroraceT } from './table-words.js?v=139';
+import { acroraceT } from './table-words.js?v=140';
 
 export default acroraceT;

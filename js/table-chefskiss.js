@@ -1,16 +1,17 @@
 // Chef's Kiss on the table: the Recipe Card in the middle, the Ingredient Cards laid out
 // beside it (face down as they come in, face up for the Chef to judge). Every card can be
 // moved, pinched bigger or smaller, and twisted, like a real card on the table.
-import * as K from './chefskiss.js?v=139';
+import * as K from './chefskiss.js?v=140';
 import { OFFICIAL_LEVELS, LEVEL_LABEL } from './chefskiss-config.js?v=3';
 import { DECK_MODES, expansionOf, playableMode, cleanOwned, CAPSULES, DECKS, tableDecks, deckChoice, CAPSULE_PRICE } from './chefskiss-decks.js?v=6';
 import { makeBlocker } from './parental.js?v=1';
-import { face, back, wireBulbs, esc } from './ck-face.js?v=139';
-import { movable } from './gesture.js?v=139';
+import { face, back, wireBulbs, esc } from './ck-face.js?v=140';
+import { movable } from './gesture.js?v=140';
 import { startSi, siStatus, onSiStatus, useModelFile, gemmaBackend } from './laugh-si.js?v=1';
-import { topPicks } from './laugh-engine.js?v=139';
+import { topPicks } from './laugh-engine.js?v=140';
 import { statsNow, prefetch, report } from './ck-stats.js?v=1';
-import { mountDeckSpring, ICONS } from './ck-deckspring.js?v=8';
+import { mountCookbook, ICONS } from './ck-cookbook.js?v=1';
+import { DECOR, ensureDishes, setDishes } from './ck-diner.js?v=1';
 
 // ---------------------------------------------------------------- what the tables learn
 // Each judged round is reported (anonymously) and the stats for the next Recipe choices are
@@ -231,14 +232,14 @@ function message(g, ctx) {
   return '';
 }
 
-// The deck setting, picked on the card spring in the lobby: Starter deck, Expansion - 1 only, or both.
+// The deck setting, picked in the cookbook in the lobby: Starter deck, Expansion - 1 only, or both.
 // A locked Expansion shows a lock (it's 499 Dough in the Shop).
 const DECK_CARD = {
-  base: { name: 'Starter deck', sub: 'Free with every table', icon: 'hat' },
-  expansion: { name: 'Expansion - 1', sub: 'Expansion cards only', icon: 'plus' },
-  mixed: { name: 'Starter + Expansion - 1', sub: 'Both decks mixed', icon: 'both' },
+  base: { name: 'Starter deck', sub: 'Free with every table', icon: 'hat', tab: 'Starter' },
+  expansion: { name: 'Expansion - 1', sub: 'Expansion cards only', icon: 'plus', tab: 'Exp. 1' },
+  mixed: { name: 'Starter + Expansion - 1', sub: 'Both decks mixed', icon: 'both', tab: 'Both' },
 };
-let spring = null;
+let cookbook = null;
 
 // "Write your own card" next to the Card level: opens the writer for whoever is signed in on this
 // screen, set to the deck selected here. (Players can also write theirs on their phone.)
@@ -278,21 +279,27 @@ export default {
     return false;
   },
 
-  // The deck picker beside the settings: a card spring with one card per deck (js/ck-deckspring.js).
+  // The deck picker beside the settings: a cookbook with a recipe page per deck (js/ck-cookbook.js).
   lobbyStage(el, s, change) {
     const level = OFFICIAL_LEVELS[s.level] || 'mild', open = unlocked().includes(expansionOf(level));
     const mine = unlocked();
     const decks = DECK_MODES.map(m => {
       const locked = m !== 'base' && !open;
-      return { id: m, name: DECK_CARD[m].name, icon: ICONS[DECK_CARD[m].icon], locked, sub: locked ? '499 Dough in the Shop' : DECK_CARD[m].sub };
+      return { id: m, name: DECK_CARD[m].name, icon: ICONS[DECK_CARD[m].icon], tab: DECK_CARD[m].tab, locked, sub: locked ? '499 Dough in the Shop' : DECK_CARD[m].sub };
     });
-    // each Classic Cookbook (one decade) is its own deck; one nobody here owns is shown greyed out
+    // each Classic Cookbook (one decade) is its own deck; one nobody here owns is greyed out and locked
     for (const id of CAPSULES) {
-      const locked = !mine.includes(id);
-      decks.push({ id, name: `${DECKS[id].decade} Classic Cookbook`, icon: ICONS.cookbook, locked, sub: locked ? `${CAPSULE_PRICE} Bread in the Shop` : 'A decade on its own' });
+      const locked = !mine.includes(id), decade = DECKS[id].decade;
+      decks.push({ id, name: `${decade} Classic Cookbook`, badge: "'" + decade.slice(2), tab: "'" + decade.slice(2), locked, sub: locked ? `${CAPSULE_PRICE} Bread in the Shop` : 'A decade on its own' });
     }
-    if (!spring || spring.el !== el) spring = { el, api: mountDeckSpring(el, { onSelect: d => change('deck', d.id) }) };
-    spring.api.update({ decks, selected: deckChoice(level, s.deckMode, s.capsule, mine) });
+    if (!cookbook || cookbook.el !== el) cookbook = { el, api: mountCookbook(el, { onSelect: d => change('deck', d.id) }) };
+    cookbook.api.update({ decks, selected: deckChoice(level, s.deckMode, s.capsule, mine) });
+  },
+
+  // The diner: things on the table's corners, and a plate in front of every seat.
+  decorate(el) {
+    if (!el.querySelector('.ckd')) el.innerHTML = DECOR;
+    ensureDishes(document.getElementById('felt'));
   },
 
   settingsHTML(s) {
@@ -345,6 +352,7 @@ export default {
 
   reset() {
     clearInterval(tick);
+    setDishes(document.getElementById('felt'), null);
     root?.remove();
     root = null;
     subsKey = recipeKey = '';
@@ -353,6 +361,7 @@ export default {
 
   renderCenter(g, ctx) {
     gameRef = g;
+    setDishes(document.getElementById('felt'), g);
     ctxRef = ctx;
     startSi(); laughRound(g);
     document.getElementById('watermark').textContent = '';
@@ -361,7 +370,8 @@ export default {
     const v = ctx.vmin;
     const many = ctx.layout.length > 4;
     const availW = felt.width - 2 * v * (many ? 26 : 23);
-    const availH = felt.height - 2 * v * (ctx.upright ? 19 : 21) - 12 * v;
+    // (+5: room for the plate in front of each seat, js/ck-diner.js)
+    const availH = felt.height - 2 * v * ((ctx.upright ? 19 : 21) + 5) - 12 * v;
     const n = ['play', 'judge', 'reveal'].includes(g.phase)
       ? Math.max(1, g.phase === 'play' ? (g.apprentices || []).filter(s => g.seats[s]).length : g.reveal.length) : 3;
     const rows = n <= 4 ? 1 : 2;

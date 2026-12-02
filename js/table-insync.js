@@ -1,7 +1,7 @@
 // In Sync on the table: the pile of played cards climbing upward, lives and stars, how many cards
 // each player still holds (never what they are), and a flash when someone plays too soon.
-import * as E from './insync.js?v=139';
-import { partyTable, esc, who } from './table-party.js?v=139';
+import * as E from './insync.js?v=140';
+import { partyTable, esc, who } from './table-party.js?v=140';
 
 export default partyTable(E, {
   id: 'insync',

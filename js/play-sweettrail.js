@@ -1,8 +1,8 @@
 // Sweet Trail on a phone: one big Draw button and the card you got.
-import { racePhone, reset as baseReset } from './play-snakes.js?v=139';
-import { cardHTML } from './table-sweettrail.js?v=139';
-import { LEN } from './sweettrail.js?v=139';
-import { $, setHud } from './phone-kit.js?v=139';
+import { racePhone, reset as baseReset } from './play-snakes.js?v=140';
+import { cardHTML } from './table-sweettrail.js?v=140';
+import { LEN } from './sweettrail.js?v=140';
+import { $, setHud } from './phone-kit.js?v=140';
 
 export const reset = baseReset;
 export function renderLobby(c) {

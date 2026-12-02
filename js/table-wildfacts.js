@@ -1,5 +1,5 @@
 // Wild Facts on the table — the quiz-show screen (see table-quiz.js).
-import { QUIZ } from './quiz-games.js?v=139';
-import { quizTable } from './table-quiz.js?v=139';
+import { QUIZ } from './quiz-games.js?v=140';
+import { quizTable } from './table-quiz.js?v=140';
 
 export default quizTable(QUIZ.wildfacts, { id: 'wildfacts' });

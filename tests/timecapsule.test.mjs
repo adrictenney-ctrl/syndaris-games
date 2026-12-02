@@ -78,9 +78,9 @@ test('Al\'s decade fix: a decade filter applies to the Recipe choices too', () =
 test('each decade is a deck on the deck chooser (greyed out when nobody owns it); the Shop sells the seven for Bread', () => {
   const t = read('../js/table-chefskiss.js');
   assert.doesNotMatch(t, /data-set="capsule"/, 'no Time Capsule dropdown');
-  assert.match(t, /for \(const id of CAPSULES\) \{\s*const locked = !mine\.includes\(id\);\s*decks\.push/);
+  assert.match(t, /for \(const id of CAPSULES\) \{\s*const locked = !mine\.includes\(id\), decade = DECKS\[id\]\.decade;\s*decks\.push/);
   assert.match(t, /decks: tableDecks\(level, deckMode, capsule, owned\)/);
-  assert.match(read('../js/ck-deckspring.js'), /greyed out: the whole card in greys/);
+  assert.match(read('../css/ck-cookbook.css'), /\.ckb-sheet\.is-locked \.ckb-art \{ filter: grayscale\(1\)/);
   assert.match(read('../js/bread.js'), /Chef's Kiss Classic Cookbooks[\s\S]*499 Bread/);
 });
 
@@ -90,5 +90,5 @@ test('players see them as Classic Cookbooks (the ids keep timecapsule, where own
     const shown = read(f).replace(/\/\/.*$/gm, '').replace(/deck_timecapsule/g, '');
     assert.doesNotMatch(shown, /Time Capsule/, f);
   }
-  assert.match(read('../js/table-chefskiss.js'), /name: `\$\{DECKS\[id\]\.decade\} Classic Cookbook`, icon: ICONS\.cookbook/);
+  assert.match(read('../js/table-chefskiss.js'), /name: `\$\{decade\} Classic Cookbook`, badge:/);
 });

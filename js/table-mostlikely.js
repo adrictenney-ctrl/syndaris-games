@@ -1,7 +1,7 @@
 // Most Likely To on the table: the question, then bars of votes for each player with the winner
 // crowned.
-import * as E from './mostlikely.js?v=139';
-import { partyTable, esc, clock, doneRow, sc } from './table-party.js?v=139';
+import * as E from './mostlikely.js?v=140';
+import { partyTable, esc, clock, doneRow, sc } from './table-party.js?v=140';
 
 const opt = (k, s, list) => `<select data-set="${k}">${list.map(([v, t]) => `<option value="${v}" ${v === s[k] ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
 export default partyTable(E, {

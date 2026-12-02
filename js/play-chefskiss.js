@@ -1,12 +1,12 @@
 // Chef's Kiss on a phone. Cards arrive face up: slide one
 // up into the selection area to play it. The Chef picks a Recipe Card the same way, then
 // awards the Chef's Kiss here (or on the table).
-import { $, setHud, setStatus, renderHand, toast } from './phone-kit.js?v=139';
-import { face, wireBulbs, esc } from './ck-face.js?v=139';
-import { movable } from './gesture.js?v=139';
+import { $, setHud, setStatus, renderHand, toast } from './phone-kit.js?v=140';
+import { face, wireBulbs, esc } from './ck-face.js?v=140';
+import { movable } from './gesture.js?v=140';
 import { openWorkshop, myCards } from './ck-workshop.js?v=3';
 import { makeCustomCard } from './ck-custom.js?v=1';
-import { funnyPicks, makeCards } from './laugh-engine.js?v=139';
+import { funnyPicks, makeCards } from './laugh-engine.js?v=140';
 
 let ctx = null, v = null;
 let chosen = -1;

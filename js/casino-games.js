@@ -1,6 +1,6 @@
 // Casino games on the casino kit: bets go on phones, the action happens on the table.
-import { casinoEngine } from './casinokit.js?v=139';
-import { shuffle } from './party.js?v=139';
+import { casinoEngine } from './casinokit.js?v=140';
+import { shuffle } from './party.js?v=140';
 
 const R = n => Math.floor(Math.random() * n);
 const die = () => 1 + R(6);

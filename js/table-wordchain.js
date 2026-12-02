@@ -1,4 +1,4 @@
 // See table-words.js.
-import { wordchainT } from './table-words.js?v=139';
+import { wordchainT } from './table-words.js?v=140';
 
 export default wordchainT;

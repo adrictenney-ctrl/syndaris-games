@@ -1,9 +1,9 @@
 // Snakes & Ladders on the table: a hand-painted 10×10 board — cream and sage squares, wooden
 // ladders, striped snakes — with everyone's token on it and the last roll's die.
-import * as S from './snakes.js?v=139';
-import { dieHTML } from './table-yacht.js?v=139';
-import { snap } from './cards.js?v=139';
-import { centerMsg, clearMsg } from './table-hearts.js?v=139';
+import * as S from './snakes.js?v=140';
+import { dieHTML } from './table-yacht.js?v=140';
+import { snap } from './cards.js?v=140';
+import { centerMsg, clearMsg } from './table-hearts.js?v=140';
 
 let root = null, key = '';
 const XY = n => { const [c, r] = S.cell(n); return [c * 10 + 5, (9 - r) * 10 + 5]; };

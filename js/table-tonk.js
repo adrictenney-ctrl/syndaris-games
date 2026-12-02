@@ -1,4 +1,4 @@
 // See table-cardgames.js.
-import { tonkT } from './table-cardgames.js?v=139';
+import { tonkT } from './table-cardgames.js?v=140';
 
 export default tonkT;

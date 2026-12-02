@@ -1,8 +1,8 @@
 // Stack Up on the table: the four build piles in the middle, and in front of each player their
 // stock (top card up, with how many are left) and their four discard piles.
-import * as S from './stackup.js?v=139';
-import { snap } from './cards.js?v=139';
-import { centerMsg, clearMsg } from './table-hearts.js?v=139';
+import * as S from './stackup.js?v=140';
+import { snap } from './cards.js?v=140';
+import { centerMsg, clearMsg } from './table-hearts.js?v=140';
 
 let root = null, key = '';
 // A Stack Up card: numbers in three colour bands, stars wild.

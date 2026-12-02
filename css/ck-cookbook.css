@@ -1,0 +1,149 @@
+/* Chef's Kiss deck picker: a ring-bound diner cookbook (js/ck-cookbook.js), and the lobby around it.
+   Everything in the book is sized in --u, 1% of the stage's height, so it scales with the lobby. */
+
+.ckb {
+  --u: .58vmin;
+  --paper: #fbf6ea; --paper-2: #f1e8d4; --ink: #2b1810; --red: #c8202c;
+  position: relative; width: 100%; height: 100%; user-select: none; -webkit-user-select: none;
+  font-family: 'Nunito', system-ui, sans-serif; color: var(--ink);
+}
+@supports (width: 1cqh) { #lobbyStage { container-type: size; } .ckb { --u: 1cqh; } }
+
+/* the cover: red diner leatherette with a stitched edge */
+.ckb-back {
+  position: absolute; inset: 0 calc(var(--u) * 7.5) 0 calc(var(--u) * 2);
+  border-radius: calc(var(--u) * 2.4);
+  background:
+    radial-gradient(ellipse 90% 70% at 30% 20%, rgba(255, 255, 255, .14), transparent 60%),
+    linear-gradient(160deg, #b81f2b, #8a121c);
+  box-shadow: 0 calc(var(--u) * 1.6) calc(var(--u) * 3.2) rgba(40, 18, 8, .38), 0 calc(var(--u) * .4) calc(var(--u) * .8) rgba(40, 18, 8, .3), inset 0 0 0 calc(var(--u) * .3) rgba(255, 255, 255, .12);
+}
+.ckb-back::after {
+  content: ''; position: absolute; inset: calc(var(--u) * 1); border-radius: calc(var(--u) * 1.6);
+  border: calc(var(--u) * .25) dashed rgba(255, 226, 214, .45);
+}
+/* the stack of pages under the open one */
+.ckb-edges {
+  position: absolute; top: calc(var(--u) * 2.2); bottom: calc(var(--u) * 1.6); left: calc(var(--u) * 5); right: calc(var(--u) * 9.2);
+  border-radius: 0 calc(var(--u) * 1.6) calc(var(--u) * 1.6) 0; background: var(--paper-2);
+  box-shadow: calc(var(--u) * .5) calc(var(--u) * .5) 0 -.1px #e6dbc3, calc(var(--u) * 1) calc(var(--u) * 1) 0 -.1px #ddd0b4, calc(var(--u) * 1.3) calc(var(--u) * 1.4) calc(var(--u) * 1.4) rgba(40, 18, 8, .25);
+}
+.ckb-pages { position: absolute; top: calc(var(--u) * 1.6); bottom: calc(var(--u) * 2.4); left: calc(var(--u) * 5); right: calc(var(--u) * 10); perspective: calc(var(--u) * 260); touch-action: pan-y; }
+.ckb-page {
+  position: absolute; inset: 0; border-radius: 0 calc(var(--u) * 1.6) calc(var(--u) * 1.6) 0; overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(60, 30, 10, .12), transparent calc(var(--u) * 5)),
+    repeating-linear-gradient(180deg, transparent 0 calc(var(--u) * 4.6), rgba(74, 127, 193, .1) calc(var(--u) * 4.6) calc(var(--u) * 4.75)),
+    var(--paper);
+  box-shadow: inset 0 0 0 calc(var(--u) * .15) rgba(60, 30, 10, .08);
+  transform-origin: left center; backface-visibility: hidden;
+}
+.ckb-leaf { z-index: 2; box-shadow: inset 0 0 0 calc(var(--u) * .15) rgba(60, 30, 10, .08), 0 calc(var(--u) * 1) calc(var(--u) * 3) rgba(40, 18, 8, .25); }
+.ckb-leaf.turn-away { animation: ckbAway .5s cubic-bezier(.45, .05, .35, 1) forwards; }
+.ckb-leaf.turn-in { animation: ckbIn .5s cubic-bezier(.25, .8, .35, 1) both; }
+@keyframes ckbAway { 70% { opacity: 1; } to { transform: rotateY(-100deg); opacity: 0; filter: brightness(.82); } }
+@keyframes ckbIn { from { transform: rotateY(-100deg); opacity: 0; filter: brightness(.82); } 30% { opacity: 1; } }
+
+/* the rings down the left */
+.ckb-rings { position: absolute; left: calc(var(--u) * 1.4); top: calc(var(--u) * 8); bottom: calc(var(--u) * 8); display: flex; flex-direction: column; justify-content: space-between; z-index: 3; pointer-events: none; }
+.ckb-rings i {
+  display: block; width: calc(var(--u) * 7.6); height: calc(var(--u) * 2.6); border-radius: 99px;
+  background: linear-gradient(180deg, #f6f6f6, #a9adb3 45%, #e7e8ea 60%, #8b9097);
+  box-shadow: 0 calc(var(--u) * .4) calc(var(--u) * .6) rgba(30, 20, 10, .35), inset 0 0 0 calc(var(--u) * .15) rgba(0, 0, 0, .25);
+  -webkit-mask: radial-gradient(ellipse calc(var(--u) * 2.9) calc(var(--u) * .55) at 50% 50%, transparent 98%, #000 100%);
+          mask: radial-gradient(ellipse calc(var(--u) * 2.9) calc(var(--u) * .55) at 50% 50%, transparent 98%, #000 100%);
+}
+
+/* the tabs down the right */
+.ckb-tabs { position: absolute; right: 0; top: calc(var(--u) * 5); bottom: calc(var(--u) * 7); width: calc(var(--u) * 11); display: flex; flex-direction: column; gap: calc(var(--u) * .5); z-index: 1; }
+.ckb-tab {
+  flex: 1 1 0; min-height: 0; max-height: calc(var(--u) * 11); position: relative; display: flex; align-items: center; justify-content: flex-end; gap: calc(var(--u) * .5);
+  margin: 0; padding: 0 calc(var(--u) * 1) 0 calc(var(--u) * 2); border: 0; border-radius: 0 calc(var(--u) * 1.4) calc(var(--u) * 1.4) 0; cursor: pointer;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--tab-c) 80%, #000), var(--tab-c) 30%); color: #fff;
+  font: 900 calc(var(--u) * 2.2)/1 'Nunito', system-ui, sans-serif; letter-spacing: .02em; white-space: nowrap;
+  box-shadow: 0 calc(var(--u) * .3) calc(var(--u) * .6) rgba(40, 18, 8, .3);
+  transform: translateX(calc(var(--u) * -2.6)); transition: transform .2s, filter .2s;
+}
+.ckb-tab span { text-shadow: 0 calc(var(--u) * .15) 0 rgba(0, 0, 0, .25); }
+.ckb-tab i { display: block; width: calc(var(--u) * 1.8); height: calc(var(--u) * 1.8); flex: none; color: #fff; }
+.ckb-tab i svg { width: 100%; height: 100%; fill: currentColor; display: block; }
+.ckb-tab.is-locked { filter: saturate(.25) brightness(.92); }
+.ckb-tab:hover, .ckb-tab:focus-visible { transform: translateX(calc(var(--u) * -1.4)); outline: none; }
+.ckb-tab.is-open { transform: translateX(0); filter: none; }
+.ckb-tab.is-on::before { content: ''; position: absolute; left: calc(var(--u) * 3.6); top: 50%; width: calc(var(--u) * 1.2); height: calc(var(--u) * 1.2); margin-top: calc(var(--u) * -.6); border-radius: 50%; background: #fff; box-shadow: 0 0 0 calc(var(--u) * .25) rgba(0, 0, 0, .15); }
+
+/* the page turners, in the page's bottom corners */
+.ckb-turn {
+  position: absolute; bottom: calc(var(--u) * 4.4); z-index: 4; width: calc(var(--u) * 6.4); height: calc(var(--u) * 6.4); padding: calc(var(--u) * 1.2); margin: 0;
+  border-radius: 50%; border: calc(var(--u) * .3) solid rgba(43, 24, 16, .18); background: #fff; color: var(--ink); cursor: pointer;
+  box-shadow: 0 calc(var(--u) * .4) calc(var(--u) * .8) rgba(40, 18, 8, .2); transition: transform .15s, opacity .2s;
+}
+.ckb-turn svg { display: block; width: 100%; height: 100%; }
+.ckb-turn.prev { left: calc(var(--u) * 11); }
+.ckb-turn.prev svg { transform: scaleX(-1); }
+.ckb-turn.next { right: calc(var(--u) * 13); }
+.ckb-turn:hover:not(:disabled), .ckb-turn:focus-visible { transform: scale(1.08); border-color: var(--red); color: var(--red); outline: none; }
+.ckb-turn:disabled { opacity: 0; pointer-events: none; }
+
+/* one recipe page */
+.ckb-sheet { position: relative; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; text-align: center; padding: calc(var(--u) * 6) calc(var(--u) * 5) calc(var(--u) * 4) calc(var(--u) * 10); }
+.ckb-no { display: flex; align-items: center; gap: calc(var(--u) * 1.4); width: 100%; margin: 0; color: var(--red); font: 900 calc(var(--u) * 2.1)/1 'Nunito', system-ui, sans-serif; letter-spacing: .28em; text-transform: uppercase; }
+.ckb-no::before, .ckb-no::after { content: ''; flex: 1; height: calc(var(--u) * .3); background: currentColor; opacity: .35; border-radius: 9px; }
+.ckb-name { margin: calc(var(--u) * 2.4) 0 calc(var(--u) * 1.6); font: 400 calc(var(--u) * 6)/1.04 'DM Serif Display', Georgia, serif; color: var(--ink); text-wrap: balance; }
+.ckb-art { position: relative; flex: 1 1 auto; min-height: 0; width: 100%; display: grid; place-items: center; }
+.ckb-icon {
+  display: grid; place-items: center; height: min(100%, calc(var(--u) * 30)); aspect-ratio: 1; border-radius: 50%; box-sizing: border-box; padding: calc(var(--u) * 5);
+  background: radial-gradient(circle, #fff 56%, #f1ece2 57% 66%, var(--tab-c) 67% 70%, #fff 71%);
+  box-shadow: 0 calc(var(--u) * .8) calc(var(--u) * 1.8) rgba(40, 18, 8, .22), inset 0 0 0 calc(var(--u) * .3) rgba(40, 18, 8, .08);
+  color: var(--tab-c);
+}
+.ckb-icon svg { width: 100%; height: 100%; fill: currentColor; display: block; }
+.ckb-burst { height: min(100%, calc(var(--u) * 30)); fill: var(--tab-c); filter: drop-shadow(0 calc(var(--u) * .8) calc(var(--u) * 1) rgba(40, 18, 8, .25)); grid-area: 1 / 1; }
+.ckb-year { grid-area: 1 / 1; font: 400 calc(var(--u) * 8.4)/1 'DM Serif Display', Georgia, serif; color: #fff; letter-spacing: .01em; text-shadow: 0 calc(var(--u) * .4) 0 rgba(0, 0, 0, .2); }
+.ckb-sub { margin: calc(var(--u) * 1.6) 0 0; font: italic 500 calc(var(--u) * 3.4)/1.2 'Cormorant Garamond', Georgia, serif; color: #6b5442; }
+.ckb-stamp { margin: calc(var(--u) * 2.6) 0 0; display: flex; align-items: center; gap: calc(var(--u) * 1.2); padding: calc(var(--u) * 1) calc(var(--u) * 2.2); border-radius: calc(var(--u) * .8); font: 900 calc(var(--u) * 2.5)/1.1 'Nunito', system-ui, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #8a7a68; border: calc(var(--u) * .35) dashed rgba(138, 122, 104, .5); }
+.ckb-stamp.on { color: var(--red); border: calc(var(--u) * .45) double var(--red); transform: rotate(-3deg); animation: ckbStamp .35s cubic-bezier(.2, .9, .3, 1.5) both; }
+@keyframes ckbStamp { from { transform: rotate(-3deg) scale(1.6); opacity: 0; } }
+.ckb-stamp.locked { color: var(--ink); border: calc(var(--u) * .35) solid rgba(43, 24, 16, .35); letter-spacing: .12em; }
+.ckb-stamp.locked i { display: block; width: calc(var(--u) * 3.4); height: calc(var(--u) * 3.4); flex: none; }
+.ckb-stamp.locked svg { width: 100%; height: 100%; fill: currentColor; display: block; }
+.ckb-stamp span { display: flex; flex-direction: column; align-items: flex-start; }
+.ckb-stamp small { margin-top: calc(var(--u) * .5); font-size: .8em; letter-spacing: .04em; text-transform: none; font-weight: 800; color: var(--red); }
+.ckb-folio { margin: calc(var(--u) * 2) 0 0; font: italic 500 calc(var(--u) * 2.4)/1 'Cormorant Garamond', Georgia, serif; color: #8a7a68; }
+.ckb-sheet.is-locked .ckb-art { filter: grayscale(1); opacity: .7; }
+.ckb-sheet.is-locked .ckb-burst { fill: #a39a90; }
+.ckb-sheet.is-locked .ckb-name { color: #6b5f55; }
+/* the bookmark ribbon on the deck that's picked */
+.ckb-ribbon { position: absolute; top: 0; right: calc(var(--u) * 6); width: calc(var(--u) * 3.6); height: calc(var(--u) * 13); background: linear-gradient(90deg, #a5121d, #d42a35 50%, #a5121d); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%); box-shadow: 0 0 calc(var(--u) * .6) rgba(0, 0, 0, .3); animation: ckbRibbon .4s ease-out both; }
+@keyframes ckbRibbon { from { height: 0; } }
+@media (prefers-reduced-motion: reduce) { .ckb-stamp.on, .ckb-ribbon { animation: none; } .ckb-tab { transition: none; } }
+
+/* ---------------------------------------------------------------- the lobby: the cookbook beside the settings
+   The game's name across the top, the cookbook on the left, the settings on the right with the
+   join card by the start button (table.js moves them: stageLayout). */
+#lobbyStage, .lobby-go, .lobby-head { display: none; }
+body.has-stage .lobby-main { display: grid; grid-template-columns: auto auto; grid-template-areas: 'stage head' 'stage info'; justify-content: center; align-items: center; gap: 1.2vmin 3vmin; }
+body.has-stage .lobby-info { grid-area: info; }
+body.has-stage .lobby-head { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 2vmin; grid-area: head; align-self: end; text-align: center; width: 0; min-width: 100%; }   /* sized by the panel under it, not by its own line */
+body.has-stage .lobby-head :is(.back, .game-title) { flex: 0 0 100%; }
+body.has-stage .lobby-head .back { margin: 0 0 .5vmin; }
+body.has-stage .lobby-head .game-title { font-size: 5.6vmin; }
+body.has-stage .lobby-head .game-blurb { margin: .8vmin 0; }
+body.has-stage .lobby-head .rules-btn { margin: 0; }
+body.has-stage.in-lobby #lobbyStage { display: block; grid-area: stage; height: min(58vmin, calc((var(--lob-b, 100vh) - var(--lob-t, 0px) - var(--mirror-h)) / var(--lz, 1) - 1vmin)); aspect-ratio: 1420 / 1780; }
+body.has-stage.in-lobby .lobby-info {
+  width: 64vmin; max-width: 64vmin;
+  max-height: calc((var(--lob-b, 100vh) - var(--lob-t, 0px) - var(--mirror-h) - 2.4vmin) / var(--lz, 1) - 12vmin);
+}
+body.has-stage.in-lobby .lobby-info .settings { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); gap: 1.2vmin 1.6vmin; align-items: end; margin: 0; }
+body.has-stage.in-lobby .lobby-info .settings label { display: flex; flex-direction: column; align-items: stretch; gap: .5vmin; white-space: nowrap; font-size: .92em; }
+body.has-stage.in-lobby .lobby-info .settings select { width: 100%; max-width: none; font-size: .88em; padding-inline: .9vmin; text-overflow: ellipsis; }
+body.has-stage.in-lobby .lobby-info .settings .ck-ownbtn, body.has-stage.in-lobby .lobby-info .settings .ck-si { grid-column: 1 / -1; }
+body.has-stage #joinUrl { display: none; }
+body.has-stage .lobby-go { display: flex; align-items: center; gap: 2vmin; margin-top: 1.2vmin; }
+body.has-stage .lobby-go .tent { width: 12.5vmin; flex: none; padding: 1vmin 1vmin .8vmin; }
+body.has-stage .lobby-go .tent-cap { margin: .7vmin 0 0; font-size: 1.25vmin; }
+body.has-stage .lobby-go .tent-room { font-size: .95vmin; }
+body.has-stage .lobby-go .tent-room b { font-size: 2.1vmin; }
+body.has-stage .lobby-go .tent-note { font-size: .9vmin; margin-top: .2vmin; }
+body.has-stage .lobby-go #startBtn { flex: 1; align-self: stretch; margin: 0; font-size: 2.6vmin; white-space: normal; }

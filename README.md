@@ -188,17 +188,18 @@ prompt) and **Ingredient Cards** (terracotta orange, the response).
   one runs out, a random card is played. The host can change any timer mid-game with **⏱ Timers** on the table,
   which also has "End the game now".
 - **No teams**, and the **Laugh Engine is always on** (neither is a setting).
-- **Deck picker** (`js/ck-deckspring.js`, `css/ck-deckspring.css`): in the table lobby the decks (Starter deck,
+- **Deck picker** (`js/ck-cookbook.js`, `css/ck-cookbook.css`): in the table lobby the decks (Starter deck,
   Expansion - 1, Starter + Expansion - 1, and each Classic Cookbook (one decade, 2010s to 1950s; the decks first called
-  Time Capsules) as its own deck played on its own at any level; one nobody at the table owns is greyed out with a lock and its Shop price) are cards in a real-time 3D card spring, laid out after the reference
-  photo: a camera matched to the photo, thin bendable cards with rounded corners and edges, a key light with a glossy
-  coat, soft shadows (shadow map) on the cards and the table, gold foil on the deck cards. Drawn with WebGL 2 and no
-  library; the cards are layered in the photo's order rather than with a depth buffer (which leaves see-through specks
-  on some GPUs). Without WebGL 2 the flat version (`js/ck-deckspring-flat.js`) stands in. The card facing out is the
-  chosen deck. Drag along the arc (mouse or touch), scroll, or use the arrow keys; it snaps to the nearest deck, a
-  flick carries on a few cards, each card follows a moment after the one before and flexes, and at rest the front
-  card floats. A locked deck shows a lock and its Shop price and isn't chosen. Reduce motion: no float, a short fade.
-  The settings sit beside it, with the join card by the start button. `_deckspring.html` previews it (not published).
+  Time Capsules) as its own deck played on its own at any level) are recipe pages in a ring-bound diner cookbook. The
+  coloured tabs down the side open a page; the corner arrows, a swipe or Left/Right turn one page. Turning to a deck the
+  table has picks it (a ribbon and an "On the menu" stamp); one nobody at the table owns is greyed out with a lock and
+  its Shop price, and the deck already picked stays picked. Reduce motion: no page-turn animation.
+  The settings sit beside it, with the join card by the start button.
+- **The diner table** (`js/ck-diner.js`, the end of `css/chefskiss.css`): Chef's Kiss has its own table, whatever the
+  Style or skin: a cream boomerang-print top with a chrome edge, black name cards, a milkshake, relish, ketchup, onion
+  rings, a pickle and salt and pepper in the corners. Every seat has a plate in its colour that fills up as that player
+  wins Kisses (burger, fries, pickle, onion rings, ketchup: a full plate is the target), and their Ingredient Card lies
+  on it once they've played. The QR join card works as on every table (big in the lobby, small in the corner in game).
 - **Card level:** Mild (elementary, the default), Medium (middle school) or **Hot** (high school, formerly called
   Spicy), chosen in the lobby. **One table, one deck:** a table deals only its own level's Recipe and Ingredient
   Cards, never a lower or higher one. All three are family-friendly. (Spicy is now the college tier, 17+, and
