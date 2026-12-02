@@ -1,4 +1,4 @@
 // See table-casinolive.js.
-import { liftoffTable } from './table-casinolive.js?v=141';
+import { liftoffTable } from './table-casinolive.js?v=142';
 
 export default liftoffTable;

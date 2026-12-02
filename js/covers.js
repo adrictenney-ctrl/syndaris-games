@@ -2,10 +2,10 @@
 // title set like the front of a box. Shown on the home page tiles and the spotlight.
 // Every id inside an SVG is prefixed with the game id so the covers can share one page.
 
-import { makeKit } from './art-kit.js?v=141';
-import { ART } from './art-index.js?v=141';
-import { makeStill } from './still.js?v=141';
-import { toonSVG } from './toon-covers.js?v=141';
+import { makeKit } from './art-kit.js?v=142';
+import { ART } from './art-index.js?v=142';
+import { makeStill } from './still.js?v=142';
+import { toonSVG } from './toon-covers.js?v=142';
 
 const SERIF = "'DM Serif Display', Georgia, serif";
 const CORM = "'Cormorant Garamond', Georgia, serif";

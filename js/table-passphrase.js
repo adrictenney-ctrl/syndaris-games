@@ -1,9 +1,9 @@
 // Pass the Phrase on the table: the two teams' scores and a ticking bomb — the buzzer is hidden,
 // so the table only shows that it's ticking (faster and faster), and who's holding the phrase.
-import * as P from './passphrase.js?v=141';
-import { buzzer, tone } from './sfx.js?v=141';
-import { TEAMS } from './table-dontsay.js?v=141';
-import { centerMsg, clearMsg } from './table-hearts.js?v=141';
+import * as P from './passphrase.js?v=142';
+import { buzzer, tone } from './sfx.js?v=142';
+import { TEAMS } from './table-dontsay.js?v=142';
+import { centerMsg, clearMsg } from './table-hearts.js?v=142';
 
 let root = null, key = '', gameRef = null, tickT = null;
 function ticking() {

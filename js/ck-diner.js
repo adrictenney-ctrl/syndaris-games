@@ -28,8 +28,8 @@ export function servings(score, target) {
 // The plate in front of a seat (its rim in the seat's colour).
 export const DISH = `<div class="ck-dish" aria-hidden="true"><svg viewBox="0 0 100 100">
   <defs><radialGradient id="ckdBun" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#f3b866"/><stop offset=".6" stop-color="#d98a36"/><stop offset="1" stop-color="#b26a22"/></radialGradient></defs>
-  <circle cx="50" cy="53" r="47" fill="rgba(60,30,10,.2)"/>
-  <circle cx="50" cy="50" r="47" fill="#fdfbf6" stroke="#d9d2c4" stroke-width="1"/>
+  <circle cx="50" cy="54" r="47" fill="rgba(60,30,10,.26)"/>
+  <circle cx="50" cy="50" r="47" fill="#fdfbf6" stroke="#c9bca4" stroke-width="1.4"/>
   <circle cx="50" cy="50" r="43" fill="none" style="stroke:var(--seat-color)" stroke-width="2.4"/>
   <circle cx="50" cy="50" r="40.2" fill="none" style="stroke:var(--seat-color)" stroke-width=".8" opacity=".55"/>
   <circle cx="50" cy="50" r="34" fill="#f5f0e6"/>

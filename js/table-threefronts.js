@@ -1,4 +1,4 @@
 // See table-choice.js.
-import { threefrontsT } from './table-choice.js?v=141';
+import { threefrontsT } from './table-choice.js?v=142';
 
 export default threefrontsT;

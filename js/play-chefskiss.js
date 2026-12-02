@@ -1,12 +1,14 @@
 // Chef's Kiss on a phone. Cards arrive face up: slide one
 // up into the selection area to play it. The Chef picks a Recipe Card the same way, then
 // awards the Chef's Kiss here (or on the table).
-import { $, setHud, setStatus, renderHand, toast } from './phone-kit.js?v=141';
-import { face, wireBulbs, esc } from './ck-face.js?v=141';
-import { movable } from './gesture.js?v=141';
-import { openWorkshop, myCards } from './ck-workshop.js?v=3';
+import { $, setHud, setStatus, renderHand, toast } from './phone-kit.js?v=142';
+import { face, wireBulbs, esc } from './ck-face.js?v=142';
+import { movable } from './gesture.js?v=142';
+import { openWorkshop, myCards } from './ck-workshop.js?v=4';
 import { makeCustomCard } from './ck-custom.js?v=1';
-import { funnyPicks, makeCards } from './laugh-engine.js?v=141';
+import { funnyPicks, makeCards } from './laugh-engine.js?v=142';
+import { ICON } from './ck-icons.js?v=1';
+import { DISH, servings } from './ck-diner.js?v=2';
 
 let ctx = null, v = null;
 let chosen = -1;
@@ -42,14 +44,22 @@ export function reset() {
   document.getElementById('ckPhone')?.remove();
   document.getElementById('ckOwnLobby')?.remove();
   workshop?.close(); workshop = null;
+  const hl = document.getElementById('hudL');
+  if (hl) hl.dataset.k = '';
 }
 
 export function renderLobby(c) {
   const you = c.st.you;
-  $('#whoami').innerHTML = `<i style="background:var(--seat-${you})"></i>${c.nameOf(you)}`;
-  setHud('#hudL', null);
-  setHud('#hudC', null);
-  setHud('#hudR', "Lifetime 💋", lifetime(), 'on this phone');
+  $("#whoami").innerHTML = `<i style="background:var(--seat-${you})"></i>${esc(c.nameOf(you))}`;
+  // before the game: an empty plate, and the room code
+  const hl = $('#hudL');
+  if (hl.dataset.k !== 'lobby' + you) {
+    hl.dataset.k = 'lobby' + you;
+    hl.style.setProperty('--seat-color', `var(--seat-${you})`);
+    hl.innerHTML = `<span>Your plate</span><div class="ckp-plate">${DISH}</div><em>Ready to fill</em>`;
+  }
+  setHud('#hudC', 'Room', esc(c.st.room || ''), 'join code');
+  setHud('#hudR', `Lifetime ${ICON.kiss}`, lifetime(), 'on this phone');
   document.getElementById('ckPhone')?.remove();
   ownLobby(c.st.lobby?.level || 'mild');
   sendOwns(c);
@@ -67,14 +77,14 @@ function ownLobby(level) {
   if (el.dataset.level === level) return;
   el.dataset.level = level;
   el.innerHTML = `<div class="ck-ownlobby-deck"><small>Table deck</small><b>${LEVEL_NAME[level]}</b></div>
-    <button type="button" class="panel-btn ck-ownbtn">✎ Write your own card</button>`;
-  el.querySelector('button').onclick = () => import('./ck-owncards.js?v=3').then(m => m.openOwnCards({ level, onSaved: () => { ownSent = ''; } }));
+    <button type="button" class="panel-btn ck-ownbtn">${ICON.pencil} Write your own card</button>`;
+  el.querySelector('button').onclick = () => import('./ck-owncards.js?v=4').then(m => m.openOwnCards({ level, onSaved: () => { ownSent = ''; } }));
 }
 // The Expansions this account owns unlock them at the table (sent once per room and account).
 let ownsSent = '';
 async function sendOwns(c) {
   try {
-    const m = await import('./ck-owncards.js?v=3');
+    const m = await import('./ck-owncards.js?v=4');
     const u = await m.whoIs();
     if (!u) return;
     const key = c.st.room + ':' + u.uid;
@@ -92,7 +102,7 @@ async function sendOwn() {
   if (ownSent === key) return;
   ownSent = key;
   try {
-    const m = await import('./ck-owncards.js?v=3');
+    const m = await import('./ck-owncards.js?v=4');
     const u = await m.whoIs();
     if (!u) return;
     const cards = (await m.loadMine(u)).filter(x => x.level === v.level);
@@ -110,7 +120,7 @@ function shell() {
   el.innerHTML = `
     <div class="ckp-recipe"></div>
     <div class="ckp-board"></div>
-    <div class="ckp-zone"><span></span></div>
+    <div class="ckp-zone">${ICON.up}<span></span></div>
     <div class="ckp-hand"></div>`;
   $('#status').after(el);
   return el;
@@ -172,7 +182,7 @@ function renderHandRow() {
   for (const c of cards) {
     const wrap = document.createElement('div');
     wrap.className = 'ckp-slot' + (funny.includes(c.id) ? ' laugh' : '');
-    wrap.innerHTML = face(c) + (funny.includes(c.id) ? '<em class="ckp-laugh">😂 Funny pick</em>' : '');
+    wrap.innerHTML = face(c) + (funny.includes(c.id) ? `<em class="ckp-laugh">${ICON.star} Funny pick</em>` : '');
     row.appendChild(wrap);
     gestures(wrap, c);
   }
@@ -225,12 +235,17 @@ function renderBoard() {
   let key = '';
   if (['judge', 'reveal'].includes(v.phase)) key = `${v.phase}|${v.round}|${v.winner}|${chosen}`;
   else if (v.phase === 'play' && v.mine.length) key = `mine|${v.round}|${v.mine.length}`;
+  else if (v.phase === 'over') key = `over|${v.id}|${v.scores.join(',')}`;
   if (key === boardKey) return;
   boardKey = key;
   box.className = 'ckp-board';
   box.innerHTML = '';
   if (!key) return;
-  if (key.startsWith('mine')) {
+  if (key.startsWith('over')) {
+    // the final scores, most Kisses first, the winners in red
+    const rows = v.scores.map((n, i) => ({ n, i })).filter(x => ctx.st.seats[x.i]).sort((a, b) => b.n - a.n);
+    box.innerHTML = `<ol class="ckp-final">${rows.map(x => `<li class="${v.winners?.includes(x.i) ? 'win' : ''}${x.i === ctx.st.you ? ' me' : ''}"><i style="background:var(--seat-${x.i})"></i><span>${esc(ctx.nameOf(x.i))}${v.winners?.includes(x.i) ? ICON.trophy : ''}</span><b>${x.n}</b>${ICON.kiss}</li>`).join('')}</ol>`;
+  } else if (key.startsWith('mine')) {
     box.classList.add('mine');
     box.innerHTML = `<p>You played</p><div class="ckp-grid">${v.mine.map(c => face({ kind: 'i', ...c })).join('')}</div>`;
   } else {
@@ -238,6 +253,7 @@ function renderBoard() {
       <div class="ckp-pick${i === chosen ? ' sel' : ''}${v.phase === 'reveal' && i === v.winner ? ' won' : ''}${v.phase === 'reveal' && i !== v.winner ? ' lost' : ''}" data-i="${i}">
         ${face({ kind: 'i', ...c })}
         ${c.yours ? '<em class="ckp-yours">yours</em>' : ''}
+        ${v.phase === 'reveal' && i === v.winner ? `<span class="ckp-kissmark">${ICON.kiss}</span>` : ''}
         ${v.phase === 'reveal' && c.seat !== undefined ? `<span class="ckp-who">${esc(ctx.nameOf(c.seat))}</span>` : ''}
       </div>`).join('')}</div>`;
     if (v.phase === 'judge' && v.isChef) {
@@ -266,14 +282,14 @@ function renderPanel() {
   const btn = (label, cls, fn) => { const b = document.createElement('button'); b.className = 'panel-btn ' + cls; b.innerHTML = label; b.onclick = fn; row.appendChild(b); return b; };
 
   if (v.phase === 'judge' && v.isChef) {
-    const b = btn("💋 Give the Chef's Kiss", 'go ck-kiss', () => { if (chosen >= 0) { send({ type: 'kiss', i: chosen }); chosen = -1; } });
+    const b = btn(`${ICON.kiss} Give the Chef's Kiss`, 'go ck-kiss', () => { if (chosen >= 0) { send({ type: 'kiss', i: chosen }); chosen = -1; } });
     b.disabled = chosen < 0;
     p.appendChild(row);
     return;
   }
   if (v.phase === 'over') return;
-  btn('✎ Card Workshop', '', () => openCards());
-  if (v.laugh && choosing() && v.recipe) btn('✨ Make me a card', '', () => openCards('snack'));
+  btn(`${ICON.pencil} Card Workshop`, '', () => openCards());
+  if (v.laugh && choosing() && v.recipe) btn(`${ICON.sparkle} Make me a card`, '', () => openCards('snack'));
   if (row.childElementCount) p.appendChild(row);
 }
 
@@ -318,6 +334,17 @@ function openCards(startOn) {
 
 // ---------------------------------------------------------------- render
 
+// Your plate, top left: it fills up with each Chef's Kiss, like your plate at the table.
+function hudPlate(you) {
+  const el = $('#hudL'), n = v.scores[you] || 0, key = `${v.id}|${you}|${n}|${v.target}`;
+  if (el.dataset.k === key) return;
+  el.dataset.k = key;
+  el.style.setProperty('--seat-color', `var(--seat-${you})`);
+  el.innerHTML = `<span>Your plate</span><div class="ckp-plate">${DISH}</div><em><b>${n}</b>${v.target ? ` of ${v.target}` : ''} Kisses</em>`;
+  const on = servings(n, v.target);
+  el.querySelectorAll('.f').forEach(f => f.classList.toggle('on', Number(f.classList[1].slice(1)) <= on));
+}
+
 const clock = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 function showClock() {
   if (!v) return;
@@ -346,9 +373,9 @@ export function render(c) {
   if (v.lastKiss && v.lastKiss.seat === you && countKiss(`${v.id}:${v.lastKiss.n}`)) navigator.vibrate?.([80, 60, 160]);
   if (v.phase === 'over' && v.winners?.includes(you)) countKiss(`${v.id}:bonus`);
 
-  $('#whoami').innerHTML = `<i style="background:var(--seat-${you})"></i>${c.nameOf(you)}${v.isChef && v.phase !== 'over' ? ' · the Chef' : ''}`;
-  setHud('#hudL', "Chef's Kisses", v.scores[you] || 0, v.target ? `first to ${v.target}` : '');
-  setHud('#hudR', 'Lifetime 💋', lifetime(), 'on this phone');
+  $('#whoami').innerHTML = `<i style="background:var(--seat-${you})"></i>${esc(c.nameOf(you))}${v.isChef && v.phase !== 'over' ? `<span class="ckp-chef">${ICON.hat} Chef</span>` : ''}`;
+  hudPlate(you);
+  setHud('#hudR', `Lifetime ${ICON.kiss}`, lifetime(), 'on this phone');
 
   const chefName = c.nameOf(v.chef);
   const myTurn = (v.isChef && ['recipe', 'judge'].includes(v.phase)) || (v.phase === 'play' && v.playing && !v.mine.length);
@@ -357,7 +384,7 @@ export function render(c) {
 
   if (v.phase === 'over') {
     const won = v.winners?.includes(you);
-    setStatus(won ? '🏆 You win!' : v.winners?.length ? `${v.winners.map(i => c.nameOf(i)).join(' & ')} win${v.winners.length > 1 ? '' : 's'}!` : 'Game over', won ? 'Bonus Chef\'s Kiss added to your lifetime count' : 'The real win is the laughs. Look at the table.');
+    setStatus(won ? 'You win!' : v.winners?.length ? `${v.winners.map(i => c.nameOf(i)).join(' & ')} win${v.winners.length > 1 ? '' : 's'}!` : 'Game over', won ? 'Bonus Chef\'s Kiss added to your lifetime count' : 'The real win is the laughs. Look at the table.');
   } else if (v.phase === 'recipe') {
     if (v.isChef) setStatus("You're the Chef!", 'Swipe to browse your Recipe Cards, then slide one up.');
     else setStatus(`${chefName} is the Chef`, 'They are picking a Recipe Card. Your new hand of 5 arrives as soon as they do.');
@@ -371,11 +398,11 @@ export function render(c) {
     else setStatus('Lobby the Chef!', `Talk up your card. ${chefName} is deciding.`);
   } else if (v.phase === 'reveal') {
     const w = v.reveal[v.winner];
-    setStatus(w.yours ? "💋 You got the Chef's Kiss!" : w.custom ? "💋 A house card got the Chef's Kiss" : `💋 ${c.nameOf(w.seat)} got the Chef's Kiss`, `“${w.t}”`);
+    setStatus(w.yours ? "You got the Chef's Kiss!" : w.custom ? "A house card got the Chef's Kiss" : `${c.nameOf(w.seat)} got the Chef's Kiss`, `“${w.t}”`);
   }
 
   askLaugh();
-  shell();
+  shell().dataset.phase = v.phase;
   renderRecipe();
   renderBoard();
   const zone = $('#ckPhone .ckp-zone');

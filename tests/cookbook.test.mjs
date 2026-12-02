@@ -79,3 +79,20 @@ test('every Style and skin: their decorations (scanlines, tilts, ribbons, pixel 
   assert.match(css, /:is\(\.plate, \.lobby-info, \.seat \.plate\) \{ rotate: none !important; border-image: none !important; \}/);
   assert.match(css, /#felt \* \{ font-size-adjust: none !important; \}/);
 });
+
+test('the phone is the diner too: your plate in the corner, the Chef\'s hat, a final scoreboard, drawn icons (no emoji)', () => {
+  const p = read('../js/play-chefskiss.js');
+  assert.match(p, /function hudPlate\(you\)/);
+  assert.match(p, /class="ckp-chef">\$\{ICON\.hat\} Chef/);
+  assert.match(p, /class="ckp-final"/);
+  const css = read('../css/chefskiss.css');
+  assert.match(css, /html:not\(#ck\) body\.phone\[data-game="chefskiss"\]::before \{/);
+  assert.match(css, /body\.phone\[data-game="chefskiss"\] \.ckp-zone\[hidden\] \{ display: none !important; \}/);
+  // the seat picker knows the game, so it's the diner there too
+  assert.match(read('../js/play.js'), /function renderSeatPicker\(\) \{\s*const G = GAMES\[st\.gameId\];\s*document\.body\.dataset\.game = st\.gameId;/);
+  const emoji = /[\u{1F300}-\u{1FAFF}☀-➿⭐⏱⏳]/u;
+  for (const f of ['../js/play-chefskiss.js', '../js/table-chefskiss.js', '../js/ck-face.js', '../js/ck-workshop.js', '../js/ck-owncards.js']) {
+    const code = read(f).replace(/\/\/.*$/gm, '');
+    assert.doesNotMatch(code, emoji, f);
+  }
+});

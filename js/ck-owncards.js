@@ -4,6 +4,7 @@
 // Each card belongs to one deck (Mild, Medium or Hot). At a table playing that deck, the card is
 // dealt only into its writer's own hand, never anyone else's.
 // (Later: a paid blank deck adds more slots.)
+import { ICON } from './ck-icons.js?v=1';
 import { cardProblem, LIMITS } from './ck-custom.js?v=1';
 
 export const FREE_CARDS = 5;
@@ -68,7 +69,7 @@ export async function openOwnCards(opts = {}) {
 
   function draw() {
     if (!dlg.isConnected) return;
-    const head = `<div class="ck-own-head"><h2 id="ckOwnTitle">Write your own card</h2><button type="button" class="ck-own-x" data-a="close" aria-label="Close">✕</button></div>`;
+    const head = `<div class="ck-own-head"><h2 id="ckOwnTitle">Write your own card</h2><button type="button" class="ck-own-x" data-a="close" aria-label="Close">${ICON.close}</button></div>`;
     if (!user) {
       dlg.innerHTML = `${head}<form class="ck-own-body" novalidate>
         <p class="ck-own-lead">Sign in to write your own Ingredient Cards. Every account gets <b>${FREE_CARDS} free cards</b>. They're saved to your account, and only you get dealt them.</p>

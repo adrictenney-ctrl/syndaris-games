@@ -1,8 +1,8 @@
 // Checkers on the table screen: an ebony-and-champagne board on a dark leather desk.
 // Ebony plays from the bottom, Ivory from the top. Moves can be made by tapping the
 // board on the table, or from either phone. Multi-jumps hop square by square.
-import * as K from './checkers.js?v=141';
-import { snap } from './cards.js?v=141';
+import * as K from './checkers.js?v=142';
+import { snap } from './cards.js?v=142';
 
 let boardEl = null;
 let pieceEls = new Array(64).fill(null);

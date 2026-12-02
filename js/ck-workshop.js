@@ -6,6 +6,7 @@
 //   4 saved    "Saved to My Cards", "Play it at this table", "Share with Cards from the Community"
 // Cards are kept on this phone (private by default). A draft is saved as you type, so it survives
 // the phone locking. Nothing is saved until the player chooses.
+import { ICON } from './ck-icons.js?v=1';
 import { LIMITS, ANSWER_TYPES, cardProblem, makeCustomCard, FAMILY_MSG } from './ck-custom.js?v=1';
 
 const LS = { cards: 'pod.ck.cards', draft: 'pod.ck.draft', owner: 'pod.ck.owner' };
@@ -45,14 +46,14 @@ export function openWorkshop(opts) {
   function home() {
     const cards = myCards().filter(c => c.level === level);
     const active = new Set(opts.activeIds?.() || []);
-    return `<header class="ckw-top"><h2>Card Workshop</h2><span class="ckw-level" aria-label="Table level: ${LEVEL_NAME[level]}">${LEVEL_NAME[level]}</span><button type="button" class="ckw-x" data-a="close" aria-label="Close Card Workshop">✕</button></header>
+    return `<header class="ckw-top"><h2>Card Workshop</h2><span class="ckw-level" aria-label="Table level: ${LEVEL_NAME[level]}">${LEVEL_NAME[level]}</span><button type="button" class="ckw-x" data-a="close" aria-label="Close Card Workshop">${ICON.close}</button></header>
       <div class="ckw-body">
         <button type="button" class="ckw-new" data-a="new-recipe"><b>New Signature Recipe</b><small>Write your own prompt card</small></button>
         <button type="button" class="ckw-new snack" data-a="new-snack"><b>New Snack Card</b><small>Bring your own answer card</small></button>
         <h3 class="ckw-h">My Cards</h3>
         ${cards.length ? `<ul class="ckw-list">${cards.map(c => `<li>
           <button type="button" class="ckw-row" data-edit="${esc(c.id)}"><span class="ckw-tag ${c.type === 'snack' ? 'snack' : ''}">${c.type === 'snack' ? 'Snack' : 'Recipe'}</span><span class="ckw-text">${esc(c.text)}</span>${active.has(c.id) ? '<small class="ckw-on">At this table</small>' : ''}</button>
-          <button type="button" class="ckw-del" data-del="${esc(c.id)}" aria-label="Delete ${esc(c.text)}">✕</button></li>`).join('')}</ul>`
+          <button type="button" class="ckw-del" data-del="${esc(c.id)}" aria-label="Delete ${esc(c.text)}">${ICON.close}</button></li>`).join('')}</ul>`
         : '<p class="ckw-empty">No cards yet. Make your first one!</p>'}
       </div>`;
   }
@@ -114,7 +115,7 @@ export function openWorkshop(opts) {
   function savedScreen() {
     const c = saved;
     const active = new Set(opts.activeIds?.() || []);
-    return `<header class="ckw-top"><h2>Saved to My Cards</h2><button type="button" class="ckw-x" data-a="close" aria-label="Close Card Workshop">✕</button></header>
+    return `<header class="ckw-top"><h2>Saved to My Cards</h2><button type="button" class="ckw-x" data-a="close" aria-label="Close Card Workshop">${ICON.close}</button></header>
       <div class="ckw-body">
         ${preview({ type: c.type, text: c.text, flavor: c.flavor || '' })}
         <p class="ckw-hint">Your cards are private unless you share them.</p>

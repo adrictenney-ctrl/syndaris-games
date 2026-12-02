@@ -1,9 +1,9 @@
 // Gin Rummy on the table: the stock and discard pile between the two players. After a knock
 // both hands are laid out face up — melds, deadwood, and what was laid off.
-import * as G from './gin.js?v=141';
-import { snap } from './cards.js?v=141';
-import { centerMsg, clearMsg } from './table-hearts.js?v=141';
-import { rowEl, pilesEl } from './table-rummy.js?v=141';
+import * as G from './gin.js?v=142';
+import { snap } from './cards.js?v=142';
+import { centerMsg, clearMsg } from './table-hearts.js?v=142';
+import { rowEl, pilesEl } from './table-rummy.js?v=142';
 
 let root = null, key = '';
 

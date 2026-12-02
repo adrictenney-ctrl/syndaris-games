@@ -1,4 +1,4 @@
 // See table-cardgames.js.
-import { foolsdefenseT } from './table-cardgames.js?v=141';
+import { foolsdefenseT } from './table-cardgames.js?v=142';
 
 export default foolsdefenseT;

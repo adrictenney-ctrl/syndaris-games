@@ -200,6 +200,11 @@ prompt) and **Ingredient Cards** (terracotta orange, the response).
   rings, a pickle and salt and pepper in the corners. Every seat has a plate in its colour that fills up as that player
   wins Kisses (burger, fries, pickle, onion rings, ketchup: a full plate is the target), and their Ingredient Card lies
   on it once they've played. The QR join card works as on every table (big in the lobby, small in the corner in game).
+- **The diner phone** (end of `css/chefskiss.css`, `js/play-chefskiss.js`): the phone matches the table under every
+  Style: the cream print, a black diner sign along the top with your plate filling up (the same plate as at the table),
+  the room and your lifetime Kisses, a red Chef badge, a placemat to slide cards onto, black buttons with the Kiss in
+  red, the seat picker as a little diner table, and the final scores as a check at the end. Icons are drawn
+  (`js/ck-icons.js`), not emoji, on the table, the phone, the cards and the Card Workshop.
 - **Card level:** Mild (elementary, the default), Medium (middle school) or **Hot** (high school, formerly called
   Spicy), chosen in the lobby. **One table, one deck:** a table deals only its own level's Recipe and Ingredient
   Cards, never a lower or higher one. All three are family-friendly. (Spicy is now the college tier, 17+, and

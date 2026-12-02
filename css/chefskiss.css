@@ -65,7 +65,7 @@
 
 /* ---------- the table: a 1950s diner (the theme itself is at the end of this file) ---------- */
 #chefskiss {
-  position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); z-index: 2;
+  position: absolute; left: 0; top: var(--dy, 0px); transform: translate(-50%, -50%); z-index: 2;
   display: flex; flex-direction: column; align-items: center; gap: calc(var(--v) * 1.4);
   color: var(--ck-cream); font-family: var(--ui);
 }
@@ -124,7 +124,6 @@
 
 /* ---------- the phone ---------- */
 body[data-game="chefskiss"] #handWrap, body[data-game="chefskiss"] #handHint { display: none; }
-body[data-game="chefskiss"] { background: linear-gradient(180deg, #12363e, #071519); }
 #ckPhone { flex: 1 1 auto; min-height: 0; width: 100%; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; align-items: center; gap: 10px; padding-bottom: 6px; }
 .ckp-recipe { --w: min(44vw, 190px); display: flex; justify-content: center; }
 .ckp-recipe:empty { display: none; }
@@ -487,3 +486,173 @@ html:not(#ck) body[data-game="chefskiss"] #felt, html:not(#ck) body[data-game="c
 html:not(#ck) body[data-game="chefskiss"] .tent { border: 0 !important; outline: 0 !important; }
 html:not(#ck) body[data-game="chefskiss"] .tent-cap { font-size: 1.25vmin !important; line-height: 1.2 !important; white-space: normal !important; }
 html:not(#ck) body[data-game="chefskiss"] .lobby-info :is(.warn, .ck-si, .ck-si *) { font-family: var(--ui) !important; }
+
+/* ================================================================ icons (js/ck-icons.js), table and phone */
+.ck-ico { display: inline-block; width: 1.05em; height: 1.05em; vertical-align: -.16em; flex: none; overflow: visible; }
+.ck-ico[viewBox="0 0 64 36"] { width: 1.55em; height: .88em; vertical-align: -.06em; }
+.ck-bulb .ck-ico { width: 62%; height: 62%; vertical-align: middle; color: #3a2a10; }
+.ck-foot .ck-ico { width: .95em; height: .95em; }
+html:not(#ck) body[data-game="chefskiss"] .meta .ck-ico, html:not(#ck) body[data-game="chefskiss"] .ck-score .ck-ico, html:not(#ck) body[data-game="chefskiss"] #overlay .scores .ck-ico { color: #ff5a73; }
+html:not(#ck) body[data-game="chefskiss"] .ck-status .ck-ico { color: #ff5a73; margin-right: .2em; }
+html:not(#ck) body[data-game="chefskiss"] .badge .ck-ico { width: 1.1em; height: 1.1em; margin-right: .25em; }
+html:not(#ck) body[data-game="chefskiss"] .ck-gameclock .ck-ico { margin-right: .3em; opacity: .85; }
+html:not(#ck) body[data-game="chefskiss"] .ck-timers .ck-ico { margin-right: .3em; }
+
+/* ================================================================ the diner (phone)
+   The phone matches the table: the same cream boomerang print, black diner signs with a chrome
+   rim, red for "go", and your plate filling up in the corner. Over every Style and skin. */
+html:not(#ck) body.phone[data-game="chefskiss"] {
+  --display: 'DM Serif Display', Georgia, serif; --num: 'DM Serif Display', Georgia, serif; --serif: 'Cormorant Garamond', Georgia, serif; --ui: 'Manrope', system-ui, sans-serif;
+  --ink: #2b1810; --ivory: #2b1810; --gold-ink: #6b5442; --mute: #6b5442; --ck-dred: #c8202c;
+  color: #2b1810 !important; background: transparent !important; font-family: var(--ui) !important;
+}
+html:not(#ck):has(> body.phone[data-game="chefskiss"]) { background: #f6eedd !important; }
+html:not(#ck) body.phone[data-game="chefskiss"]::before {
+  content: '' !important; display: block !important; position: fixed !important; inset: 0 !important; z-index: -1 !important; pointer-events: none; opacity: 1 !important; mix-blend-mode: normal !important;
+  background: linear-gradient(rgba(248, 241, 226, .5), rgba(248, 241, 226, .5)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='290' height='290'%3E%3Cg opacity='.7'%3E%3Cg fill='none' stroke-width='6' stroke-linecap='round'%3E%3Cpath d='M0 0Q9-13 24-14M0 0Q15 2 23 12' stroke='%238fcac1' transform='translate(22 30) rotate(125)'/%3E%3Cpath d='M0 0Q9-13 24-14M0 0Q15 2 23 12' stroke='%23f0a08e' transform='translate(120 18) rotate(311)'/%3E%3Cpath d='M0 0Q9-13 24-14M0 0Q15 2 23 12' stroke='%23eac36a' transform='translate(205 60) rotate(99)'/%3E%3Cpath d='M0 0Q9-13 24-14M0 0Q15 2 23 12' stroke='%23bdb8b0' transform='translate(70 110) rotate(31)'/%3E%3Cpath d='M0 0Q9-13 24-14M0 0Q15 2 23 12' stroke='%238fcac1' transform='translate(170 135) rotate(154)'/%3E%3Cpath d='M0 0Q9-13 24-14M0 0Q15 2 23 12' stroke='%23f0a08e' transform='translate(250 170) rotate(223)'/%3E%3Cpath d='M0 0Q9-13 24-14M0 0Q15 2 23 12' stroke='%23eac36a' transform='translate(30 200) rotate(291)'/%3E%3Cpath d='M0 0Q9-13 24-14M0 0Q15 2 23 12' stroke='%23bdb8b0' transform='translate(120 230) rotate(266)'/%3E%3Cpath d='M0 0Q9-13 24-14M0 0Q15 2 23 12' stroke='%238fcac1' transform='translate(210 250) rotate(162)'/%3E%3Cpath d='M0 0Q9-13 24-14M0 0Q15 2 23 12' stroke='%23f0a08e' transform='translate(100 170) rotate(178)'/%3E%3Cpath d='M0 0Q9-13 24-14M0 0Q15 2 23 12' stroke='%23eac36a' transform='translate(262 22) rotate(61)'/%3E%3C/g%3E%3Cg fill='%23d9a28c'%3E%3Cpath d='M0-7L1.6-1.6 7 0 1.6 1.6 0 7-1.6 1.6-7 0-1.6-1.6Z' transform='translate(80 40) scale(0.9)'/%3E%3Cpath d='M0-7L1.6-1.6 7 0 1.6 1.6 0 7-1.6 1.6-7 0-1.6-1.6Z' transform='translate(165 85) scale(0.7)'/%3E%3Cpath d='M0-7L1.6-1.6 7 0 1.6 1.6 0 7-1.6 1.6-7 0-1.6-1.6Z' transform='translate(30 140) scale(0.9)'/%3E%3Cpath d='M0-7L1.6-1.6 7 0 1.6 1.6 0 7-1.6 1.6-7 0-1.6-1.6Z' transform='translate(235 115) scale(0.7)'/%3E%3Cpath d='M0-7L1.6-1.6 7 0 1.6 1.6 0 7-1.6 1.6-7 0-1.6-1.6Z' transform='translate(150 195) scale(0.7)'/%3E%3Cpath d='M0-7L1.6-1.6 7 0 1.6 1.6 0 7-1.6 1.6-7 0-1.6-1.6Z' transform='translate(60 265) scale(1)'/%3E%3Cpath d='M0-7L1.6-1.6 7 0 1.6 1.6 0 7-1.6 1.6-7 0-1.6-1.6Z' transform='translate(275 240) scale(1)'/%3E%3Cpath d='M0-7L1.6-1.6 7 0 1.6 1.6 0 7-1.6 1.6-7 0-1.6-1.6Z' transform='translate(200 15) scale(1)'/%3E%3C/g%3E%3Ccircle cx='50' cy='70' r='2' fill='%23f0a08e'/%3E%3Ccircle cx='140' cy='60' r='2' fill='%23bdb8b0'/%3E%3Ccircle cx='230' cy='215' r='2' fill='%23eac36a'/%3E%3Ccircle cx='15' cy='95' r='2' fill='%23f0a08e'/%3E%3Ccircle cx='190' cy='180' r='2' fill='%23f0a08e'/%3E%3Ccircle cx='95' cy='210' r='2' fill='%238fcac1'/%3E%3Ccircle cx='270' cy='75' r='2' fill='%23eac36a'/%3E%3Ccircle cx='130' cy='270' r='2' fill='%23bdb8b0'/%3E%3Ccircle cx='45' cy='240' r='2' fill='%23eac36a'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 260px 260px, radial-gradient(ellipse 90% 70% at 50% 30%, #fbf6ea, #f3e8d2 75%, #ebdcc0) !important; background-blend-mode: normal !important;
+  animation: none !important; transform: translateZ(0);
+}
+html:not(#ck) body.phone[data-game="chefskiss"]::after { content: none !important; display: none !important; }
+/* the top: a black diner sign */
+html:not(#ck) body.phone[data-game="chefskiss"] .hud {
+  box-sizing: border-box; align-items: stretch; gap: 0; padding: 10px 6px 8px; border-radius: 18px;
+  background: linear-gradient(180deg, #241c17, #120e0b); color: #fbf1e0;
+  box-shadow: 0 0 0 2px #e2e5e8, 0 0 0 4px #9aa0a7, 0 8px 18px rgba(60, 30, 10, .28);
+}
+html:not(#ck) body.phone[data-game="chefskiss"] .hud > div { flex: 1 1 0; min-width: 0; }
+html:not(#ck) body.phone[data-game="chefskiss"] .hud > div + div { border-left: 1px solid rgba(251, 241, 224, .14); }
+html:not(#ck) body.phone[data-game="chefskiss"] :is(.team, .trump) span { color: rgba(251, 241, 224, .7) !important; font-family: var(--ui) !important; font-size: 10px !important; font-weight: 800 !important; letter-spacing: .2em !important; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+html:not(#ck) body.phone[data-game="chefskiss"] :is(.team, .trump) span .ck-ico { color: #ff5a73; font-size: 13px; }
+html:not(#ck) body.phone[data-game="chefskiss"] :is(.team, .trump) b { color: #fbf1e0 !important; font-family: 'DM Serif Display', Georgia, serif !important; font-weight: 400 !important; font-size: 32px !important; line-height: 1.1 !important; text-shadow: none !important; }
+html:not(#ck) body.phone[data-game="chefskiss"] .trump b.red { color: #ff6b6b !important; }
+html:not(#ck) body.phone[data-game="chefskiss"] :is(.team, .trump) em { color: rgba(251, 241, 224, .62) !important; font-family: var(--ui) !important; font-style: normal !important; font-size: 11.5px !important; font-weight: 700 !important; }
+html:not(#ck) body.phone[data-game="chefskiss"] .team em b { font-size: 1.25em !important; color: #ffd7ce !important; margin-right: 1px; }
+html:not(#ck) body.phone[data-game="chefskiss"] #hudL { gap: 2px; }
+html:not(#ck) body.phone[data-game="chefskiss"] .ckp-plate { width: 50px; height: 50px; margin: 2px 0 0; }
+html:not(#ck) body.phone[data-game="chefskiss"] .ckp-plate .ck-dish { display: block; width: 100%; height: 100%; }
+html:not(#ck) body.phone[data-game="chefskiss"] .ckp-plate svg { width: 100%; height: 100%; display: block; overflow: visible; }
+html:not(#ck) body.phone[data-game="chefskiss"] .ckp-plate .f { opacity: 0; transform: scale(.4); transform-box: fill-box; transform-origin: center; transition: opacity .35s, transform .45s cubic-bezier(.2, .9, .3, 1.4); }
+html:not(#ck) body.phone[data-game="chefskiss"] .ckp-plate .f.on { opacity: 1; transform: none; }
+html:not(#ck) body.phone[data-game="chefskiss"] .ckp-plate .ck-dish-card { display: none; }
+/* who you are, and the Chef's hat when it's you */
+html:not(#ck) body.phone[data-game="chefskiss"] #whoami { margin-top: 12px; padding: 6px 12px 6px 8px; border-radius: 99px; background: #fff; color: #2b1810 !important; font-family: var(--ui) !important; font-style: normal !important; font-weight: 800 !important; font-size: 14px !important; box-shadow: 0 2px 0 #e3d6bd, 0 4px 10px rgba(60, 30, 10, .12); }
+html:not(#ck) body.phone[data-game="chefskiss"] #whoami:empty { display: none; }
+html:not(#ck) body.phone[data-game="chefskiss"] #whoami i { width: 14px !important; height: 14px !important; box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(43, 24, 16, .2) !important; }
+html:not(#ck) body.phone[data-game="chefskiss"] .ckp-chef { display: inline-flex; align-items: center; gap: 4px; margin-left: 4px; padding: 3px 9px 3px 7px; border-radius: 99px; background: var(--ck-dred); color: #fff; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+html:not(#ck) body.phone[data-game="chefskiss"] .ckp-chef .ck-ico { width: 14px; height: 14px; }
+/* what's happening */
+html:not(#ck) body.phone[data-game="chefskiss"] #statusMain { color: #2b1810 !important; font-family: 'DM Serif Display', Georgia, serif !important; font-weight: 400 !important; font-size: 30px !important; line-height: 1.1 !important; text-shadow: none !important; text-wrap: balance; }
+html:not(#ck) body.phone[data-game="chefskiss"] #statusSub { color: #6b5442 !important; font-family: var(--ui) !important; font-style: normal !important; font-weight: 600 !important; font-size: 15px !important; line-height: 1.4; margin-top: 6px !important; text-wrap: balance; }
+html:not(#ck) body.phone[data-game="chefskiss"] #status { padding: 0 8px; }
+/* the drop zone: a placemat with a red dashed edge */
+html:not(#ck) body.phone[data-game="chefskiss"] .ckp-zone {
+  gap: 8px; display: flex; align-items: center; justify-content: center; border: 2px dashed rgba(200, 32, 44, .55); background: rgba(255, 255, 255, .7); color: #a3121b;
+  font-family: var(--ui); font-style: normal; font-weight: 800; font-size: 14px; letter-spacing: .02em; border-radius: 16px; box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .6);
+}
+html:not(#ck) body.phone[data-game="chefskiss"] .ckp-zone .ck-ico { width: 18px; height: 18px; animation: ckpNudge 1.6s ease-in-out infinite; }
+@keyframes ckpNudge { 50% { transform: translateY(-4px); } }
+html:not(#ck) body.phone[data-game="chefskiss"] .ckp-zone.hot { border-style: solid; border-color: var(--ck-dred); background: #fff1ee; color: var(--ck-dred); transform: scale(1.03); }
+html:not(#ck) body.phone[data-game="chefskiss"] .ckp-hand.resting .ckp-slot { filter: saturate(.8) brightness(.97); }
+/* the cards on the board */
+html:not(#ck) body.phone[data-game="chefskiss"] .ckp-board > p { color: #6b5442; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 17px; }
+html:not(#ck) body.phone[data-game="chefskiss"] .ckp-who { color: #2b1810; font-family: var(--ui); font-weight: 800; }
+html:not(#ck) body.phone[data-game="chefskiss"] .ckp-yours { background: #17120f; color: #fbf1e0; }
+html:not(#ck) body.phone[data-game="chefskiss"] .ckp-pick.sel .ck-card { box-shadow: 0 0 0 3px var(--ck-dred), 0 12px 26px rgba(60, 30, 10, .35); }
+html:not(#ck) body.phone[data-game="chefskiss"] .ckp-pick.won .ck-card { box-shadow: 0 0 0 3px #ff5a73, 0 0 22px rgba(255, 90, 115, .55); }
+html:not(#ck) body.phone[data-game="chefskiss"] .ckp-laugh { color: #3a2400; background: #ffd24a; }
+html:not(#ck) body.phone[data-game="chefskiss"] .ckp-laugh .ck-ico { width: 11px; height: 11px; vertical-align: -1px; margin-right: 2px; }
+/* buttons: black diner signs; the Kiss in red */
+html:not(#ck) body.phone[data-game="chefskiss"] .panel-btn, html:not(#ck) body.phone[data-game="chefskiss"] button.ghost {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-family: var(--ui) !important; font-weight: 800 !important; font-size: 16px !important; letter-spacing: .02em !important; text-transform: none !important;
+  color: #fbf1e0 !important; background: linear-gradient(180deg, #2a211b, #15100d) !important; border: 0 !important; border-radius: 14px !important; min-height: 52px;
+  box-shadow: 0 0 0 2px #e2e5e8, 0 0 0 3.5px #9aa0a7, 0 5px 0 3.5px #0b0806, 0 10px 18px rgba(60, 30, 10, .25) !important;
+}
+html:not(#ck) body.phone[data-game="chefskiss"] .panel-btn:active, html:not(#ck) body.phone[data-game="chefskiss"] button.ghost:active { transform: translateY(3px); box-shadow: 0 0 0 2px #e2e5e8, 0 0 0 3.5px #9aa0a7, 0 2px 0 3.5px #0b0806 !important; }
+html:not(#ck) body.phone[data-game="chefskiss"] .panel-btn.go, html:not(#ck) body.phone[data-game="chefskiss"] button.primary {
+  color: #fff !important; background: linear-gradient(180deg, #e2343f, #b8161f) !important; letter-spacing: .06em !important;
+  box-shadow: 0 0 0 2px #e2e5e8, 0 0 0 3.5px #9aa0a7, 0 5px 0 3.5px #7d0e15, 0 10px 18px rgba(60, 30, 10, .25) !important;
+}
+html:not(#ck) body.phone[data-game="chefskiss"] .panel-btn.go:disabled { color: rgba(251, 241, 224, .7) !important; background: #3a312b !important; box-shadow: 0 0 0 2px #c6c9cd, 0 5px 0 2px #1d1612 !important; opacity: 1; }
+html:not(#ck) body.phone[data-game="chefskiss"] .panel-btn.ck-kiss { font-size: 19px !important; }
+html:not(#ck) body.phone[data-game="chefskiss"] .panel-btn .ck-ico { width: 18px; height: 18px; }
+html:not(#ck) body.phone[data-game="chefskiss"] .panel-btn .ck-ico[viewBox="0 0 64 36"] { width: 28px; height: 16px; color: #ff6b86; }
+html:not(#ck) body.phone[data-game="chefskiss"] .panel-btn.go .ck-ico[viewBox="0 0 64 36"] { color: #fff; }
+html:not(#ck) body.phone[data-game="chefskiss"] #panel .row { gap: 14px; padding: 6px 4px 0; }
+html:not(#ck) body.phone[data-game="chefskiss"] #toast { background: #17120f !important; color: #fbf1e0 !important; font-family: var(--ui) !important; box-shadow: 0 0 0 2px #9aa0a7, 0 10px 24px rgba(0, 0, 0, .3) !important; }
+/* before the game: tonight's menu */
+html:not(#ck) body.phone[data-game="chefskiss"] .ck-ownlobby { background: #fff; color: #2b1810; border: 0; border-radius: 18px; padding: 16px 18px; gap: 14px 18px; box-shadow: 0 0 0 1.5px rgba(200, 32, 44, .35), 0 0 0 5px #fff, 0 0 0 6.5px rgba(200, 32, 44, .35), 0 10px 22px rgba(60, 30, 10, .16); }
+html:not(#ck) body.phone[data-game="chefskiss"] .ck-ownlobby-deck small { color: var(--ck-dred); opacity: 1; font-weight: 900; letter-spacing: .2em; }
+html:not(#ck) body.phone[data-game="chefskiss"] .ck-ownlobby-deck b { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 28px; }
+html:not(#ck) body.phone[data-game="chefskiss"] .ck-ownlobby .panel-btn { flex: 0 1 auto; padding: 12px 18px; }
+
+/* the seat picker: the diner table in miniature */
+html:not(#ck) body.phone[data-game="chefskiss"] #s-seat .eyebrow { color: var(--ck-dred) !important; font-weight: 900 !important; letter-spacing: .24em !important; }
+html:not(#ck) body.phone[data-game="chefskiss"] #app :is(h1, h2) { color: #2b1810 !important; font-family: 'DM Serif Display', Georgia, serif !important; font-weight: 400 !important; text-shadow: none !important; }
+html:not(#ck) body.phone[data-game="chefskiss"] #app .sub, html:not(#ck) body.phone[data-game="chefskiss"] #waitMsg { color: #6b5442 !important; font-family: var(--ui) !important; font-style: normal !important; font-weight: 600 !important; font-size: 16px !important; }
+html:not(#ck) body.phone[data-game="chefskiss"] .mt-felt {
+  color: #a3121b !important; font-family: 'DM Serif Display', Georgia, serif !important; letter-spacing: .2em !important; border-radius: 18px !important;
+  background: radial-gradient(ellipse at center, #fffaf0, #f3e8d2) !important; border: 4px solid var(--ck-dred) !important;
+  box-shadow: 0 0 0 5px #e2e5e8, 0 0 0 7px #9aa0a7, 0 12px 24px rgba(60, 30, 10, .25) !important;
+}
+html:not(#ck) body.phone[data-game="chefskiss"] .seatbtn {
+  color: #fbf1e0 !important; background: linear-gradient(180deg, #2a211b, #15100d) !important; border: 0 !important; border-radius: 12px !important;
+  font-family: 'DM Serif Display', Georgia, serif !important; font-weight: 400 !important; box-shadow: 0 4px 10px rgba(60, 30, 10, .25) !important;
+}
+html:not(#ck) body.phone[data-game="chefskiss"] .seatbtn small { color: rgba(251, 241, 224, .65) !important; font-family: var(--ui) !important; font-weight: 700 !important; }
+html:not(#ck) body.phone[data-game="chefskiss"] .seatbtn.open { background: rgba(255, 255, 255, .75) !important; color: #2b1810 !important; box-shadow: inset 0 0 0 2px rgba(43, 24, 16, .25), 0 3px 8px rgba(60, 30, 10, .12) !important; }
+html:not(#ck) body.phone[data-game="chefskiss"] .seatbtn.open small { color: #6b5442 !important; }
+html:not(#ck) body.phone[data-game="chefskiss"] .seatbtn.mine { background: var(--ck-dred) !important; color: #fff !important; }
+html:not(#ck) body.phone[data-game="chefskiss"] .spinner { border-color: rgba(200, 32, 44, .2) !important; border-top-color: var(--ck-dred) !important; }
+
+/* a Style's decorations stay off the diner phone (stickers, scanlines, tilts) */
+html:not(#ck) body.phone[data-game="chefskiss"] :is(.hud, #status, #panel, .panel-btn, .ck-ownlobby, #whoami)::before, html:not(#ck) body.phone[data-game="chefskiss"] :is(.hud, #status, #panel, .panel-btn, .ck-ownlobby, #whoami)::after { content: none !important; display: none !important; }
+html:not(#ck) body.phone[data-game="chefskiss"] :is(.hud, .panel-btn, .seatbtn, .mt-felt, #whoami) { rotate: none !important; border-image: none !important; }
+html:not(#ck) body.phone[data-game="chefskiss"], html:not(#ck) body.phone[data-game="chefskiss"] * { font-size-adjust: none !important; }
+
+/* the Card Workshop and "Write your own card", in the diner's colours */
+#ckWork .ckw-panel { background: #fbf6ea; }
+.ckw-top { background: linear-gradient(180deg, #241c17, #120e0b); color: #fbf1e0; border-bottom: 3px solid #9aa0a7; }
+.ckw-top h2 { font-family: 'DM Serif Display', Georgia, serif; color: #ffd7ce; }
+.ckw-x, .ckw-back { color: #fbf1e0; }
+.ckw-x .ck-ico, .ck-own-x .ck-ico, .ckw-del .ck-ico { width: 18px; height: 18px; }
+.ckw-level { background: #c8202c; }
+.ckw-actions { background: #fbf6ea; }
+.ckw-btn.go { color: #fff; background: linear-gradient(180deg, #e2343f, #b8161f); border-color: #8f1018; }
+.ckw-btn.season { color: #fbf1e0; background: linear-gradient(180deg, #2a211b, #15100d); border-color: #15100d; }
+.ckw-link { color: #c8202c; }
+.ckw-chip[aria-pressed="true"] { background: #c8202c; border-color: #c8202c; }
+.ckw-field input:focus { border-color: #c8202c; box-shadow: 0 0 0 3px rgba(200, 32, 44, .18); }
+.ck-own { background: #fbf6ea; font-family: 'Manrope', system-ui, sans-serif; }
+.ck-own-head { background: linear-gradient(180deg, #241c17, #120e0b); color: #ffd7ce; padding: 14px 18px; margin-bottom: 12px; border-bottom: 3px solid #9aa0a7; }
+.ck-own-head h2 { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 1.45em; }
+.ck-own-x { color: #fbf1e0; }
+.ck-own-go { background: linear-gradient(180deg, #e2343f, #b8161f); }
+.ck-own-links button, .ck-own-deck { color: #c8202c; }
+html:not(#ck) body.phone[data-game="chefskiss"] .ckp-zone[hidden] { display: none !important; }
+html:not(#ck) body.phone[data-game="chefskiss"] :is(.hud, #whoami, #status, #panel, .ck-ownlobby) { flex: none; }
+/* judging and the reveal: a smaller Recipe Card, so every Ingredient Card fits under it */
+html:not(#ck) body.phone[data-game="chefskiss"] #ckPhone:is([data-phase="judge"], [data-phase="reveal"]) .ckp-recipe { --w: min(30vw, 128px); }
+html:not(#ck) body.phone[data-game="chefskiss"] #ckPhone:is([data-phase="judge"], [data-phase="reveal"]) .ckp-grid { --w: min(40vw, 160px); }
+.ckp-kissmark { position: absolute; right: -6%; top: -5%; width: 44%; color: #e8203f; transform: rotate(-16deg); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .35)); pointer-events: none; animation: ckStamp .45s .2s cubic-bezier(.2, .9, .3, 1.6) both; }
+.ckp-kissmark .ck-ico { width: 100%; height: auto; }
+@media (prefers-reduced-motion: reduce) { .ckp-kissmark { animation: none; } }
+/* the Recipe Card stays compact on the phone, so the hand always fits under it */
+html:not(#ck) body.phone[data-game="chefskiss"] .ckp-recipe { --w: min(32vw, 136px); }
+html:not(#ck) body.phone[data-game="chefskiss"] .ckp-hand { --w: min(36vw, 152px); padding-top: 18px; }
+html:not(#ck) body.phone[data-game="chefskiss"] #ckPhone { gap: 8px; }
+html:not(#ck) body.phone[data-game="chefskiss"] #panel .panel-btn { white-space: nowrap; font-size: 15px !important; padding: 10px 14px; min-width: 0; }
+@media (max-height: 700px) { html:not(#ck) body.phone[data-game="chefskiss"] .ckp-recipe { --w: min(26vw, 112px); } html:not(#ck) body.phone[data-game="chefskiss"] .ckp-hand { --w: min(36vw, 150px); } html:not(#ck) body.phone[data-game="chefskiss"] #statusMain { font-size: 25px !important; } }
+html:not(#ck) body.phone[data-game="chefskiss"] .ck-ownlobby { flex-direction: column; width: calc(100% - 32px); box-sizing: border-box; }
+html:not(#ck) body.phone[data-game="chefskiss"] .ck-ownlobby-deck { align-items: center; text-align: center; }
+html:not(#ck) body.phone[data-game="chefskiss"] #hudC b { letter-spacing: .08em; }
+/* the end of the game on the phone: the check */
+.ckp-final { list-style: none; margin: 6px 0 0; padding: 14px 14px 10px; width: calc(100% - 32px); max-width: 420px; box-sizing: border-box; border-radius: 18px; background: linear-gradient(180deg, #241c17, #120e0b); color: #fbf1e0; box-shadow: 0 0 0 2px #e2e5e8, 0 0 0 4px #9aa0a7, 0 10px 22px rgba(60, 30, 10, .25); font-family: 'Manrope', system-ui, sans-serif; }
+.ckp-final li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; margin-bottom: 6px; border-radius: 10px; background: rgba(251, 241, 224, .06); font-weight: 800; font-size: 16px; }
+.ckp-final li.win { background: rgba(200, 32, 44, .3); box-shadow: inset 0 0 0 1.5px rgba(255, 140, 140, .6); }
+.ckp-final li.me span { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(251, 241, 224, .4); }
+.ckp-final i { width: 12px; height: 12px; border-radius: 50%; flex: none; box-shadow: 0 0 0 2px rgba(255, 255, 255, .8); }
+.ckp-final span { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ckp-final span .ck-ico { color: #ffd24a; width: 18px; height: 18px; }
+.ckp-final b { font: 400 22px/1 'DM Serif Display', Georgia, serif; color: #ffd7ce; }
+.ckp-final > li > .ck-ico { color: #ff5a73; }

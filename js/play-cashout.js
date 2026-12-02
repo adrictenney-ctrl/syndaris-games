@@ -1,8 +1,8 @@
 // Cash Out on a player's phone: the pot, your score, and one big button — CASH OUT —
 // that works any time after the first roll. When it's your roll, tap Roll (or shake).
-import { $, setHud, setStatus, renderHand } from './phone-kit.js?v=141';
-import { SAFE } from './cashout.js?v=141';
-import { dieHTML } from './table-yacht.js?v=141';
+import { $, setHud, setStatus, renderHand } from './phone-kit.js?v=142';
+import { SAFE } from './cashout.js?v=142';
+import { dieHTML } from './table-yacht.js?v=142';
 
 let ctx = null, panelKey = '', wasMyRoll = false, shakeOn = false, lastShake = 0;
 

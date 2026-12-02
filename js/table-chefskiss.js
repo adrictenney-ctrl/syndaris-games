@@ -1,17 +1,18 @@
 // Chef's Kiss on the table: the Recipe Card in the middle, the Ingredient Cards laid out
 // beside it (face down as they come in, face up for the Chef to judge). Every card can be
 // moved, pinched bigger or smaller, and twisted, like a real card on the table.
-import * as K from './chefskiss.js?v=141';
+import * as K from './chefskiss.js?v=142';
 import { OFFICIAL_LEVELS, LEVEL_LABEL } from './chefskiss-config.js?v=3';
 import { DECK_MODES, expansionOf, playableMode, cleanOwned, CAPSULES, DECKS, tableDecks, deckChoice, CAPSULE_PRICE } from './chefskiss-decks.js?v=6';
 import { makeBlocker } from './parental.js?v=1';
-import { face, back, wireBulbs, esc } from './ck-face.js?v=141';
-import { movable } from './gesture.js?v=141';
+import { face, back, wireBulbs, esc } from './ck-face.js?v=142';
+import { movable } from './gesture.js?v=142';
 import { startSi, siStatus, onSiStatus, useModelFile, gemmaBackend } from './laugh-si.js?v=1';
-import { topPicks } from './laugh-engine.js?v=141';
+import { topPicks } from './laugh-engine.js?v=142';
 import { statsNow, prefetch, report } from './ck-stats.js?v=1';
 import { mountCookbook, ICONS } from './ck-cookbook.js?v=1';
-import { DECOR, ensureDishes, setDishes } from './ck-diner.js?v=1';
+import { DECOR, ensureDishes, setDishes } from './ck-diner.js?v=2';
+import { ICON } from './ck-icons.js?v=1';
 
 // ---------------------------------------------------------------- what the tables learn
 // Each judged round is reported (anonymously) and the stats for the next Recipe choices are
@@ -64,7 +65,7 @@ function laughView(g, seat, v) {
 }
 // The lobby line that shows how the Si is doing (and lets the host give it the model file).
 // Shown to players: plain words only (never the helper's technical names).
-const SI_TEXT = { off: 'Funny-card helper off', nogpu: 'Built-in funny-card scorer', needmodel: 'Funny-card helper needs its file', downloading: 'Getting the funny-card helper…', loading: 'Waking up the funny-card helper…', ready: 'Funny-card helper ready ✓', error: 'Built-in funny-card scorer' };
+const SI_TEXT = { off: 'Funny-card helper off', nogpu: 'Built-in funny-card scorer', needmodel: 'Funny-card helper needs its file', downloading: 'Getting the funny-card helper…', loading: 'Waking up the funny-card helper…', ready: 'Funny-card helper ready', error: 'Built-in funny-card scorer' };
 const siLine = () => { const st = siStatus(); return `<span class="ck-si-state">${SI_TEXT[st.state] || ''}${st.state === 'downloading' && st.note ? ' ' + st.note : ''}</span>${['needmodel', 'error'].includes(st.state) ? '<label class="tool ck-si-file">Choose helper file<input type="file" accept=".litertlm,.task" data-si-file hidden></label>' : ''}${st.note && st.state !== 'downloading' && st.state !== 'ready' ? `<small>${esc(st.note)}</small>` : ''}`; };
 onSiStatus(() => { document.querySelectorAll('[data-si-status]').forEach(el => { el.innerHTML = siLine(); }); if (siStatus().state === 'ready' && gameRef) { laughRound(gameRef); ctxRef?.refresh?.(); } });
 document.addEventListener('change', e => { const f = e.target.closest?.('[data-si-file]')?.files?.[0]; if (f) useModelFile(f); });
@@ -85,7 +86,7 @@ function build() {
       <span class="ck-round"></span>
       <span class="ck-goal"></span>
       <span class="ck-gameclock"></span>
-      <button class="tool ck-timers" type="button">⏱ Timers</button>
+      <button class="tool ck-timers" type="button">${ICON.timer} Timers</button>
     </div>
     <div class="ck-board">
       <div class="ck-recipe"></div>
@@ -108,8 +109,9 @@ function updateClocks() {
   const gc = root.querySelector('.ck-gameclock');
   if (g.settings.length && g.phase !== 'over') {
     const gl = g.startedAt + g.settings.length * 60000 - Date.now();
-    gc.textContent = gl > 0 ? `⏳ ${clock(gl)} left` : '⏳ Last round!';
-  } else gc.textContent = '';
+    const t = gl > 0 ? ` ${clock(gl)} left` : ' Last round!';
+    if (gc.dataset.t !== t) { gc.dataset.t = t; gc.innerHTML = ICON.hourglass + t; }
+  } else { gc.textContent = ''; gc.dataset.t = ''; }
   if (g.phase === 'reveal') {
     const n = root.querySelector('.ck-next b');
     if (n) n.textContent = Math.max(0, Math.ceil((g.endsAt - Date.now()) / 1000));
@@ -202,7 +204,7 @@ function renderSubs(g, ctx) {
           const b = document.createElement('button');
           b.className = 'big ck-give';
           b.type = 'button';
-          b.innerHTML = "💋 Give the Chef's Kiss";
+          b.innerHTML = `${ICON.kiss} Give the Chef's Kiss`;
           b.onclick = e => { e.stopPropagation(); ctx.act(gameRef.chef, { type: 'kiss', i }); };
           wrap.appendChild(b);
         }
@@ -225,8 +227,8 @@ function message(g, ctx) {
     case 'reveal': {
       const w = g.reveal[g.winner];
       // A player's own card wins anonymously (nobody is shown as its writer).
-      if (K.cardOf(g, w.c)?.custom) return `💋 A house card gets the Chef's Kiss! <span class="ck-next">Next round in <b></b>s <button class="tool" type="button" data-a="next">Next round</button></span>`;
-      return `💋 <b>${esc(ctx.nameOf(w.seat))}</b> gets the Chef's Kiss! <span class="ck-next">Next round in <b></b>s <button class="tool" type="button" data-a="next">Next round</button></span>`;
+      if (K.cardOf(g, w.c)?.custom) return `${ICON.kiss} A house card gets the Chef's Kiss! <span class="ck-next">Next round in <b></b>s <button class="tool" type="button" data-a="next">Next round</button></span>`;
+      return `${ICON.kiss} <b>${esc(ctx.nameOf(w.seat))}</b> gets the Chef's Kiss! <span class="ck-next">Next round in <b></b>s <button class="tool" type="button" data-a="next">Next round</button></span>`;
     }
   }
   return '';
@@ -249,7 +251,7 @@ document.addEventListener('click', e => {
   e.preventDefault();
   const sel = b.parentElement?.querySelector('select[data-set="level"]');
   const level = sel ? OFFICIAL_LEVELS[Number(sel.value)] : b.dataset.ckOwn;
-  import('./ck-owncards.js?v=3').then(m => m.openOwnCards({ level }));
+  import('./ck-owncards.js?v=4').then(m => m.openOwnCards({ level }));
 });
 
 // Expansions unlocked at this table: owned by the account signed in on this screen, or by any player
@@ -312,7 +314,7 @@ export default {
       <label>Game length ${sel('length', [30, 60, 120, 0], v => (v ? (v === 120 ? '2 hours' : `${v} minutes`) : 'no timer'))}</label>
       <label>Recipe timer ${sel('recipeTime', K.RECIPE_TIMES, timeLabel)}</label>
       <label>Ingredient timer ${sel('ingredientTime', K.INGREDIENT_TIMES, timeLabel)}</label>
-      <button type="button" class="tool ck-ownbtn" data-ck-own="${OFFICIAL_LEVELS[s.level] || 'mild'}">✎ Write your own card</button>
+      <button type="button" class="tool ck-ownbtn" data-ck-own="${OFFICIAL_LEVELS[s.level] || 'mild'}">${ICON.pencil} Write your own card</button>
       <p class="ck-si" data-si-status>${siLine()}</p>${(startSi(), '')}`;
   },
 
@@ -338,12 +340,12 @@ export default {
     const badges = [];
     if (seat === g.chef && g.phase !== 'over') badges.push('<span class="badge alone">Chef</span>');
     if (g.phase === 'play' && g.apprentices.includes(seat)) {
-      badges.push(g.subs[seat]?.length ? '<span class="badge got">✓ played</span>' : '<span class="badge">choosing…</span>');
+      badges.push(g.subs[seat]?.length ? `<span class="badge got">${ICON.check} played</span>` : '<span class="badge">choosing…</span>');
     }
-    if (g.phase === 'over' && g.winners?.includes(seat)) badges.push('<span class="badge got">🏆 winner</span>');
+    if (g.phase === 'over' && g.winners?.includes(seat)) badges.push(`<span class="badge got">${ICON.trophy} winner</span>`);
     return {
       badges,
-      meta: `<span><b>${g.scores[seat] || 0}</b> 💋</span>`,
+      meta: `<span class="ck-score"><b>${g.scores[seat] || 0}</b> ${ICON.kiss}</span>`,
       cards: 0,
       turn: seat === g.chef && ['recipe', 'judge'].includes(g.phase),
       out: false,
@@ -370,8 +372,19 @@ export default {
     const v = ctx.vmin;
     const many = ctx.layout.length > 4;
     const availW = felt.width - 2 * v * (many ? 26 : 23);
-    // (+5: room for the plate in front of each seat, js/ck-diner.js)
-    const availH = felt.height - 2 * v * ((ctx.upright ? 19 : 21) + 5) - 12 * v;
+    // The middle of the table fits between the seats along the top and the bottom (their name cards
+    // and plates, js/ck-diner.js), measured where they really are, and sits halfway between them.
+    let top = felt.top + 5 * v, bottom = felt.bottom - 5 * v;
+    document.querySelectorAll('#felt > .seat').forEach(el => {
+      if (getComputedStyle(el).display === 'none') return;
+      const r = el.querySelector('.plate')?.getBoundingClientRect(), d = el.querySelector('.ck-dish')?.getBoundingClientRect();
+      const box = [r, d && d.height ? d : null].filter(Boolean);
+      if (!box.length) return;
+      if (el.classList.contains('side-2')) top = Math.max(top, ...box.map(b => b.bottom));
+      else if (el.classList.contains('side-0')) bottom = Math.min(bottom, ...box.map(b => b.top));
+    });
+    const availH = Math.max(20 * v, bottom - top - 1.5 * v - 12 * v);
+    root.style.setProperty('--dy', Math.round((top + bottom) / 2 - (felt.top + felt.height / 2)) + 'px');
     const n = ['play', 'judge', 'reveal'].includes(g.phase)
       ? Math.max(1, g.phase === 'play' ? (g.apprentices || []).filter(s => g.seats[s]).length : g.reveal.length) : 3;
     const rows = n <= 4 ? 1 : 2;
@@ -408,7 +421,7 @@ export default {
       key: 'over' + g.id,
       html: `<h2>${esc(head)}</h2>
         <p>${g.why === 'time' ? "Time's up!" : g.why === 'target' ? 'The target was reached.' : ''} The real win is the laughs.</p>
-        <ol class="scores">${order.map(x => `<li>${esc(ctx.nameOf(x.i))} <b>${x.s} 💋</b></li>`).join('')}</ol>
+        <ol class="scores">${order.map(x => `<li>${esc(ctx.nameOf(x.i))} <b>${x.s} ${ICON.kiss}</b></li>`).join('')}</ol>
         <div class="buttons"><button class="big" data-do="again">Play again</button><button class="big ghost" data-do="lobby">Back to lobby</button></div>`,
     };
   },

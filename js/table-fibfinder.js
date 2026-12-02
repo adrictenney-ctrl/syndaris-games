@@ -1,4 +1,4 @@
 // See table-words.js.
-import { fibfinderT } from './table-words.js?v=141';
+import { fibfinderT } from './table-words.js?v=142';
 
 export default fibfinderT;

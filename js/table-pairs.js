@@ -1,4 +1,4 @@
 // See table-cardgames.js.
-import { pairsT } from './table-cardgames.js?v=141';
+import { pairsT } from './table-cardgames.js?v=142';
 
 export default pairsT;

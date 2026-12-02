@@ -1,4 +1,4 @@
 // See table-cardgames.js.
-import { cardgolfT } from './table-cardgames.js?v=141';
+import { cardgolfT } from './table-cardgames.js?v=142';
 
 export default cardgolfT;

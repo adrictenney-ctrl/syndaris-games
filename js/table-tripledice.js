@@ -1,5 +1,5 @@
 // tripledice on the table — see table-casino.js.
-import * as C from './casino-games.js?v=141';
-import { casinoTable } from './table-casino.js?v=141';
+import * as C from './casino-games.js?v=142';
+import { casinoTable } from './table-casino.js?v=142';
 
 export default casinoTable(C.tripledice, { id: 'tripledice' });

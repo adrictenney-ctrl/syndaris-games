@@ -1,4 +1,4 @@
 // See table-choice.js.
-import { twothirdsT } from './table-choice.js?v=141';
+import { twothirdsT } from './table-choice.js?v=142';
 
 export default twothirdsT;

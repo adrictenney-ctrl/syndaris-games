@@ -1,5 +1,5 @@
 // Flash Memory on the table — the quiz-show screen (see table-quiz.js).
-import { QUIZ } from './quiz-games.js?v=141';
-import { quizTable } from './table-quiz.js?v=141';
+import { QUIZ } from './quiz-games.js?v=142';
+import { quizTable } from './table-quiz.js?v=142';
 
 export default quizTable(QUIZ.flashmemory, { id: 'flashmemory' });

@@ -1,8 +1,8 @@
 // War on the table: each player's face-down pile by their edge, the flipped cards meeting in
 // the middle, war cards fanned face down underneath.
-import * as W from './war.js?v=141';
-import { cardEl, snap } from './cards.js?v=141';
-import { centerMsg, clearMsg } from './table-hearts.js?v=141';
+import * as W from './war.js?v=142';
+import { cardEl, snap } from './cards.js?v=142';
+import { centerMsg, clearMsg } from './table-hearts.js?v=142';
 
 let root = null, key = '';
 

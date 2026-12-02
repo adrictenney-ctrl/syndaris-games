@@ -1,4 +1,4 @@
 // See table-words.js.
-import { slowrevealT } from './table-words.js?v=141';
+import { slowrevealT } from './table-words.js?v=142';
 
 export default slowrevealT;
