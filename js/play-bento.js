@@ -1,8 +1,8 @@
 // Bento Box on a phone: your hand of lunch cards. Tap one to pick it (with chopsticks on your
 // tray you may pick two), then Lock in. Your tray is shown above.
-import { $, setHud, setStatus, renderHand } from './phone-kit.js?v=140';
-import { bnCard, spread } from './table-bento.js?v=140';
-import { roundScore, lanterns } from './bento.js?v=140';
+import { $, setHud, setStatus, renderHand } from './phone-kit.js?v=141';
+import { bnCard, spread } from './table-bento.js?v=141';
+import { roundScore, lanterns } from './bento.js?v=141';
 
 let sel = [], wasMyTurn = false, lastKey = '';
 export function reset() { sel = []; document.getElementById('bnPhone')?.remove(); }

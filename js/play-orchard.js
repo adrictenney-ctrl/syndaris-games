@@ -1,8 +1,8 @@
 // Orchard on a phone: your tree, and a big Spin button.
-import { racePhone, reset as baseReset } from './play-snakes.js?v=140';
-import { treeSVG } from './table-orchard.js?v=140';
-import { SPIN } from './orchard.js?v=140';
-import { $, setHud } from './phone-kit.js?v=140';
+import { racePhone, reset as baseReset } from './play-snakes.js?v=141';
+import { treeSVG } from './table-orchard.js?v=141';
+import { SPIN } from './orchard.js?v=141';
+import { $, setHud } from './phone-kit.js?v=141';
 
 export const reset = baseReset;
 export function renderLobby(c) {

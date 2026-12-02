@@ -1,4 +1,4 @@
 // See table-choice.js.
-import { mysteryboxesT } from './table-choice.js?v=140';
+import { mysteryboxesT } from './table-choice.js?v=141';
 
 export default mysteryboxesT;

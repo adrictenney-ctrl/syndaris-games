@@ -1,14 +1,14 @@
 // Chef's Kiss on the table: the Recipe Card in the middle, the Ingredient Cards laid out
 // beside it (face down as they come in, face up for the Chef to judge). Every card can be
 // moved, pinched bigger or smaller, and twisted, like a real card on the table.
-import * as K from './chefskiss.js?v=140';
+import * as K from './chefskiss.js?v=141';
 import { OFFICIAL_LEVELS, LEVEL_LABEL } from './chefskiss-config.js?v=3';
 import { DECK_MODES, expansionOf, playableMode, cleanOwned, CAPSULES, DECKS, tableDecks, deckChoice, CAPSULE_PRICE } from './chefskiss-decks.js?v=6';
 import { makeBlocker } from './parental.js?v=1';
-import { face, back, wireBulbs, esc } from './ck-face.js?v=140';
-import { movable } from './gesture.js?v=140';
+import { face, back, wireBulbs, esc } from './ck-face.js?v=141';
+import { movable } from './gesture.js?v=141';
 import { startSi, siStatus, onSiStatus, useModelFile, gemmaBackend } from './laugh-si.js?v=1';
-import { topPicks } from './laugh-engine.js?v=140';
+import { topPicks } from './laugh-engine.js?v=141';
 import { statsNow, prefetch, report } from './ck-stats.js?v=1';
 import { mountCookbook, ICONS } from './ck-cookbook.js?v=1';
 import { DECOR, ensureDishes, setDishes } from './ck-diner.js?v=1';

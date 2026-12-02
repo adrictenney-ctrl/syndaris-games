@@ -1,4 +1,4 @@
 // See table-talk.js.
-import { twowordsT } from './table-talk.js?v=140';
+import { twowordsT } from './table-talk.js?v=141';
 
 export default twowordsT;

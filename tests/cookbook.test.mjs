@@ -71,3 +71,11 @@ test('the diner is the game\'s own look: it wins over the Style and skins, and t
   assert.match(t, /decorate\(el\) \{/);
   assert.match(t, /renderCenter\(g, ctx\) \{\s*gameRef = g;\s*setDishes\(document\.getElementById\('felt'\), g\);/);
 });
+
+test('every Style and skin: their decorations (scanlines, tilts, ribbons, pixel sizing) stay off the diner', () => {
+  const css = read('../css/chefskiss.css');
+  assert.match(css, /body\[data-game="chefskiss"\]:not\(\.phone\)::after \{ content: none !important;/);
+  assert.match(css, /#overlay::before,[\s\S]*\.plate::after \{ content: none !important; display: none !important; \}/);
+  assert.match(css, /:is\(\.plate, \.lobby-info, \.seat \.plate\) \{ rotate: none !important; border-image: none !important; \}/);
+  assert.match(css, /#felt \* \{ font-size-adjust: none !important; \}/);
+});

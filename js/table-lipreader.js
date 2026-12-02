@@ -1,4 +1,4 @@
 // See table-talk.js.
-import { lipreaderT } from './table-talk.js?v=140';
+import { lipreaderT } from './table-talk.js?v=141';
 
 export default lipreaderT;

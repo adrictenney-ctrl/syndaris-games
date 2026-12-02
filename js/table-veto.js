@@ -1,6 +1,6 @@
 // Veto on the table screen: draw pile, discard pile, direction ring, current colour.
-import * as C from './veto.js?v=140';
-import { cardEl, snap } from './cards.js?v=140';
+import * as C from './veto.js?v=141';
+import { cardEl, snap } from './cards.js?v=141';
 
 let pile = [];          // discard pile elements on the felt, oldest first
 let pileRound = null;

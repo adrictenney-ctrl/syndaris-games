@@ -1,8 +1,8 @@
 // House Rules on a phone: your hand. Tap a card to read it, then Play. Cards that need a
 // choice (whose Keeper, which player, which rule) ask for it before they go.
-import { $, setHud, setStatus, renderHand } from './phone-kit.js?v=140';
-import * as H from './houserules.js?v=140';
-import { hrCard } from './table-houserules.js?v=140';
+import { $, setHud, setStatus, renderHand } from './phone-kit.js?v=141';
+import * as H from './houserules.js?v=141';
+import { hrCard } from './table-houserules.js?v=141';
 
 let ctx = null, sel = null, mineK = null, picks = [], wasMyTurn = false, lastMove = -1;
 

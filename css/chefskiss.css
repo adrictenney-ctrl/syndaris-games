@@ -460,3 +460,30 @@ html:not(#ck) body[data-game="chefskiss"].in-game .seat:nth-child(odd) .ck-dish 
 @keyframes ckSetPlate { from { opacity: 0; transform: translateY(40%) scale(.7); } }
 @media (prefers-reduced-motion: reduce) { html:not(#ck) body[data-game="chefskiss"].in-game .ck-dish { animation: none; } }
 html:not(#ck) body[data-game="chefskiss"] .bubble { font-family: 'DM Serif Display', Georgia, serif !important; font-weight: 400 !important; color: #b8161f !important; background: #fbf6ea !important; border-radius: 99px !important; box-shadow: 0 .35vmin 0 #e3d6bd, 0 0 0 .2vmin rgba(200, 32, 44, .35), 0 1vmin 2.2vmin rgba(60, 30, 10, .3) !important; }
+
+/* A Style's own decorations (scanlines, sparkles, ribbons, stickers) stay off the diner. */
+html:not(#ck) body[data-game="chefskiss"] #overlay::before,
+html:not(#ck) body[data-game="chefskiss"] #overlay::after,
+html:not(#ck) body[data-game="chefskiss"] .tent::after,
+html:not(#ck) body[data-game="chefskiss"] .lobby-info::before,
+html:not(#ck) body[data-game="chefskiss"] .lobby-info::after,
+html:not(#ck) body[data-game="chefskiss"] #overlay h2::before,
+html:not(#ck) body[data-game="chefskiss"] #overlay h2::after,
+html:not(#ck) body[data-game="chefskiss"] .game-title::after,
+html:not(#ck) body[data-game="chefskiss"] .bubble::after,
+html:not(#ck) body[data-game="chefskiss"] #overlay .scores li:first-child::before,
+html:not(#ck) body[data-game="chefskiss"] .plate::before,
+html:not(#ck) body[data-game="chefskiss"] .plate::after { content: none !important; display: none !important; }
+html:not(#ck) body[data-game="chefskiss"]:not(.phone)::after { content: none !important; display: none !important; }
+html:not(#ck) body[data-game="chefskiss"] #felt::after { opacity: .35 !important; animation: none !important; background-color: transparent !important; }
+html:not(#ck) body[data-game="chefskiss"] :is(.plate, .lobby-info, .seat .plate) { rotate: none !important; border-image: none !important; }
+html:not(#ck) body[data-game="chefskiss"] .seat.turn .plate { border-image: none !important; }
+html:not(#ck) body[data-game="chefskiss"] .game-blurb { display: block !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; }
+html:not(#ck) body[data-game="chefskiss"] :is(.game-title, #overlay h2) { animation: none; font-size-adjust: none !important; line-height: 1.1 !important; }
+html:not(#ck) body[data-game="chefskiss"] :is(.eyebrow, .rules-btn, .tool, .seat-actions button, button.big, .badge, select, label) { font-size-adjust: none !important; }
+html:not(#ck) body[data-game="chefskiss"] .lobby-head .game-title { font-size: 5.6vmin !important; text-transform: none !important; }
+html:not(#ck) body[data-game="chefskiss"].many-seats .lobby-head .game-title { font-size: 5vmin !important; }
+html:not(#ck) body[data-game="chefskiss"] #felt, html:not(#ck) body[data-game="chefskiss"] #felt * { font-size-adjust: none !important; }
+html:not(#ck) body[data-game="chefskiss"] .tent { border: 0 !important; outline: 0 !important; }
+html:not(#ck) body[data-game="chefskiss"] .tent-cap { font-size: 1.25vmin !important; line-height: 1.2 !important; white-space: normal !important; }
+html:not(#ck) body[data-game="chefskiss"] .lobby-info :is(.warn, .ck-si, .ck-si *) { font-family: var(--ui) !important; }

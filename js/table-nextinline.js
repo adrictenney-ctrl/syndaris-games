@@ -1,5 +1,5 @@
 // Next in Line on the table — the quiz-show screen (see table-quiz.js).
-import { QUIZ } from './quiz-games.js?v=140';
-import { quizTable } from './table-quiz.js?v=140';
+import { QUIZ } from './quiz-games.js?v=141';
+import { quizTable } from './table-quiz.js?v=141';
 
 export default quizTable(QUIZ.nextinline, { id: 'nextinline' });

@@ -1,6 +1,6 @@
 // Euchre on the table screen: rules hookup, seat plates, trick area, end-of-hand panel.
-import * as E from './euchre.js?v=140';
-import { cardEl, setFace, snap } from './cards.js?v=140';
+import * as E from './euchre.js?v=141';
+import { cardEl, setFace, snap } from './cards.js?v=141';
 
 const DIR = [[0, 1], [-1, 0], [0, -1], [1, 0]]; // toward each side's edge
 

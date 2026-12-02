@@ -1,8 +1,8 @@
 // Hog Toss on the table: two little pink pigs land on a straw-coloured mat in whatever pose they
 // rolled, with the name of the toss and the turn's running total.
-import * as P from './hogtoss.js?v=140';
-import { snap } from './cards.js?v=140';
-import { centerMsg, clearMsg } from './table-hearts.js?v=140';
+import * as P from './hogtoss.js?v=141';
+import { snap } from './cards.js?v=141';
+import { centerMsg, clearMsg } from './table-hearts.js?v=141';
 
 let root = null, key = '';
 // A pig (side view) in a pose: side, dot (side with its spot showing), back, feet, nose, ear.

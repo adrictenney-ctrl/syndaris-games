@@ -1,8 +1,8 @@
 // Five-Card Draw on the table: the pot in the middle, bets on the plates, and at the showdown
 // everyone's five cards turned up in front of them.
-import * as D from './drawpoker.js?v=140';
-import { cardEl, snap } from './cards.js?v=140';
-import { centerMsg, clearMsg } from './table-hearts.js?v=140';
+import * as D from './drawpoker.js?v=141';
+import { cardEl, snap } from './cards.js?v=141';
+import { centerMsg, clearMsg } from './table-hearts.js?v=141';
 
 let root = null, key = '';
 
